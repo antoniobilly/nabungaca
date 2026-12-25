@@ -1,5 +1,6 @@
 // Gambar grafik. Semua teks sudah berupa tulisan jadi dari app.js, di sini hanya bentuknya.
 (function(){
+const tenang=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const f=n=>n.toFixed(1),es=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // garis halus yang tidak pernah melewati nilai aslinya
 function halus(p){const n=p.length,d=[],m=[];if(n<3)return p.map((q,i)=>`${i?'L':'M'}${f(q[0])} ${f(q[1])}`).join('');
@@ -23,9 +24,19 @@ function donat(o){const T=o.d.reduce((a,x)=>a+x.v,0)||1,r=75,w=30,C=100,cel=o.d.
  const ps=o.d.map((x,i)=>{const l=x.v/T*360,a=s+cel/2,b=Math.max(a+2.2,s+l-cel/2),m=s+l/2;s+=l;const jl=o.d.length===1?`M${P(R,-90)}A${R} ${R} 0 1 1 ${P(R,90)}A${R} ${R} 0 1 1 ${P(R,-90)}ZM${P(Q,-90)}A${Q} ${Q} 0 1 0 ${P(Q,90)}A${Q} ${Q} 0 1 0 ${P(Q,-90)}Z`:sek(a,b);const[ix,iy]=P(r,m).split(' ');
  return`<g class="iris" data-a="iris" data-v="${i}" tabindex="0" role="button" aria-label="${es(x.n)}, ${es(x.t)}, ${es(x.p)}" style="--k:${x.k};--d:${i*60}ms"><path d="${jl}"/>${l>=24&&x.ic?`<path class="ik" d="${x.ic}" transform="translate(${ix-8.4} ${iy-8.4}) scale(.7)"/>`:''}</g>`}).join('');
  return`<div class="donat"><svg viewBox="0 0 200 200"><circle class="alur" cx="100" cy="100" r="54"/><g>${ps}</g></svg><div class="tgh" aria-live="polite"><small>${es(o.j)}</small><b>${es(o.t)}</b><span></span></div></div>`}
+// bola cair: isi menunjukkan sisa budget, airnya berayun saat disentuh
+const ombak=(y,a,f1,m=0,W=300)=>{let d='';for(let x=0;x<=W;x+=12){const q=y+m*(x-W/2)+a*Math.sin(x/W*6.6+f1)+a*.45*Math.sin(x/W*11-f1*1.4);d+=`${x?'L':'M'}${x} ${f(q)}`}return d+`L${W} ${W+60}L0 ${W+60}Z`};
+let isi=null;const tinggi=p=>p<=0?292:270-Math.min(1,p)*236;
+const orb=o=>{const u=o.b.length<=9?47:o.b.length<=11?41:o.b.length<=13?35:29,y=tinggi(o.p),dy=y>90&&y<150?y+14-104:y>=150&&y<210?y-14-196:0,t=c=>`<g class="${c}" transform="translate(0 ${f(dy)})"><text x="150" y="118">${es(o.a)}</text><text class="b" x="150" y="${150+u*.36}" style="font-size:${u}px">${es(o.b)}</text><text x="150" y="${174+u*.42}">${es(o.c)}</text></g>`,y0=isi?isi.y:292;
+ return`<svg class="orb${o.lw?' lw':''}" data-y="${f(y)}" viewBox="0 0 300 300" aria-hidden="true"><defs><linearGradient id="ob-g" x1=".1" y1="0" x2=".7" y2="1"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient><clipPath id="ob-l"><circle cx="150" cy="150" r="137"/></clipPath><clipPath id="ob-w"><path d="${ombak(y0,4,0)}"/></clipPath></defs><circle class="kc" cx="150" cy="150" r="146"/><g clip-path="url(#ob-l)"><path class="o2" d="${ombak(y0-6,6,2)}"/><path class="o1" d="${ombak(y0,4,0)}"/></g><ellipse class="kl" cx="108" cy="58" rx="50" ry="21" transform="rotate(-28 108 58)"/>${t('gt')}<g clip-path="url(#ob-l)"><g clip-path="url(#ob-w)">${t('tr')}</g></g><circle class="rim" cx="150" cy="150" r="143"/></svg>`};
+function cair(kick=0,arah=0){const e=document.querySelector('.orb');if(!e)return;const y=+e.dataset.y;if(!isi)isi={y:tenang()?y:292,v:0,a:3,m:0,mv:0,f:0};isi.t=y;isi.a=Math.min(17,isi.a+kick);isi.mv+=arah;isi.s=performance.now();if(tenang()){isi.y=y;isi.a=3;isi.m=0;return lukis(e)}if(isi.on)return;isi.on=true;let w0=performance.now();
+ const g=w=>{const e=document.querySelector('.orb');if(!e){isi.on=false;return}const dt=Math.min(.032,(w-w0)/1000);w0=w;isi.v+=(-34*(isi.y-isi.t)-6.2*isi.v)*dt;isi.y+=isi.v*dt;isi.mv+=(-46*isi.m-2.4*isi.mv)*dt;isi.m+=isi.mv*dt;isi.a+=(3.2-isi.a)*dt*.9;isi.f+=dt*(1.5+isi.a*.12);lukis(e);if(w-isi.s<6500||Math.abs(isi.v)>.6||Math.abs(isi.mv)>.01)requestAnimationFrame(g);else isi.on=false};requestAnimationFrame(g)}
+const lukis=e=>{const d=ombak(isi.y,isi.a,isi.f,isi.m);e.querySelector('.o1').setAttribute('d',d);e.querySelector('#ob-w path').setAttribute('d',d);e.querySelector('.o2').setAttribute('d',ombak(isi.y-5,isi.a*1.3,-isi.f*.8+2,-isi.m*.7))};
+addEventListener('pointerdown',e=>{const o=e.target.closest?.('.orbt');if(o){const r=o.getBoundingClientRect();cair(9,(e.clientX-r.left-r.width/2)/r.width*3.4)}});
+const mini=(p,lw)=>`<svg class="orbm${lw?' lw':''}" viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="om-c"><circle cx="150" cy="150" r="136"/></clipPath></defs><circle class="kc" cx="150" cy="150" r="148"/><g clip-path="url(#om-c)"><path class="o1" d="${ombak(0,8,1.2)}" style="transform:translateY(${lw?238:f(tinggi(p))}px)"/></g></svg>`;
 const cincin=p=>{const q=Math.max(0,Math.min(100,p));return`<span class="cincin"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25"/>${q?`<circle class="n" cx="30" cy="30" r="25" pathLength="100" stroke-dasharray="${q} 100" transform="rotate(-90 30 30)"/>`:''}</svg><b>${p}%</b></span>`};
 // ---------- garis yang bergerak seperti gel ----------
-const tenang=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,pegas=(t,z,w)=>{if(t<=0)return 0;const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))};
+const pegas=(t,z,w)=>{if(t<=0)return 0;const d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))};
 const siap=g=>{if(g._d)return g;g._d=JSON.parse(g.dataset.g);g._b=+g.dataset.b;g._q=c=>g.querySelector(c);g._t=[...g.querySelectorAll('.tnd')];g._c=null;g._r=[];return g};
 const taruh=(g,ys)=>{const d=g._d,p=d.map((q,i)=>[q[0],ys[i]]),h=halus(p);g._q('.gar').setAttribute('d',h);g._q('.hal').setAttribute('d',h);g._q('.isi-a').setAttribute('d',`${h}L${d[d.length-1][0]} ${g._b}L${d[0][0]} ${g._b}Z`);g._t.forEach(c=>c.setAttribute('cy',f(ys[+c.dataset.i])));g._ys=ys};
 const diY=(g,x)=>{const d=g._d,y=g._ys||d.map(q=>q[1]);let i=0;while(i<d.length-2&&d[i+1][0]<x)i++;const k=Math.max(0,Math.min(1,(x-d[i][0])/(d[i+1][0]-d[i][0])));return y[i]+(y[i+1]-y[i])*k};
@@ -47,5 +58,5 @@ const hidupkan=()=>{if(tenang())return;document.querySelectorAll('.gx').forEach(
 addEventListener('pointerdown',e=>{const g=e.target.closest?.('.gx');document.querySelectorAll('.gx.aktif').forEach(x=>{if(x!==g)lepas(x)});if(g){tahan=g;pilih(g,e.clientX)}});
 addEventListener('pointermove',e=>{const g=tahan||(e.pointerType==='mouse'&&e.target.closest?.('.gx'));if(g)pilih(g,e.clientX)});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{tahan=null});
 addEventListener('keydown',e=>{const g=e.target.closest?.('.gx'),m={ArrowLeft:-1,ArrowRight:1}[e.key];if(g&&m){e.preventDefault();siap(g);tunjuk(g,(g._i>=0?g._i:g._d.length-1)+m)}const k=e.target.closest?.('.iris');if(k&&(e.key==='Enter'||e.key===' ')){e.preventDefault();k.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-self.Grafik={area,donat,cincin,hidupkan};
+self.Grafik={orb,mini,cair,area,donat,cincin,hidupkan};
 })();

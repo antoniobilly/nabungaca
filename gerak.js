@@ -19,9 +19,13 @@ s.addEventListener('touchmove',e=>{if(!g)return;const x=e.touches[0].clientX-g.x
 const lepas=e=>{if(!g?.on){g=null;return}const cepat=g.d/Math.max(1,e.timeStamp-g.w),d=g.d;g=null;if(e.type==='touchend'&&(d>120||(d>40&&cepat>.5))){const x=$('[aria-label=Tutup],[aria-label=Close]',s);if(x){x.click();s.style.transform='';return}}s.style.transform='';if(!tenang())s.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:320,easing:KURVA})};
 s.addEventListener('touchend',lepas);s.addEventListener('touchcancel',lepas);
 // ---------- pindah halaman ----------
-const URUT=['home','aset','lap','menu'],ke=t=>{const i=URUT.indexOf(t);return i<0?9:i};let dulu='',usai=0;
-function halaman(t){const m=$('#app main'),l=dulu;dulu=t;posisi.clear();if(!m||tenang())return;const a=$('#app');a.classList.add('baru');clearTimeout(usai);usai=setTimeout(()=>a.classList.remove('baru'),1700);self.Grafik?.hidupkan();setTimeout(()=>koin($('#app .mrk')),180);if(!l||l===t)return;
- const dalam=ke(t)===9||ke(l)===9,x=(ke(t)>=ke(l)?1:-1)*(dalam?56:22);m.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:dalam?620:560,easing:KURVA});gel($('#nav [aria-current] svg'),2.4);$('#app h1')?.animate([{opacity:0},{opacity:1}],{duration:220})}
+const URUT=['lalu','home','nanti'],ke=t=>{const i=URUT.indexOf(t);return i<0?t==='aset'?9:10:i};let dulu='',usai=0;const kini=()=>$('.waktu [aria-selected=true]')?.dataset.v||'home';
+// judul waktu digeser supaya yang aktif selalu di tengah
+let geserW=null;function judul(){const w=$('.waktu');if(!w)return;const b=[...w.children],a=b.find(x=>x.getAttribute('aria-selected')==='true');if(!a)return;const x=w.clientWidth/2-(a.offsetLeft+a.offsetWidth/2),l=geserW;geserW=x;b.forEach(e=>{e.style.transform=`translateX(${x}px)`;if(l!==null&&l!==x&&!tenang())e.animate([{transform:`translateX(${l}px)`},{transform:`translateX(${x}px)`}],{duration:620,easing:KURVA})})}
+addEventListener('resize',judul);document.fonts?.ready.then(judul);
+const muncul=()=>{const a=$('#app');a.classList.add('baru');clearTimeout(usai);usai=setTimeout(()=>a.classList.remove('baru'),1700);self.Grafik?.hidupkan()};
+function halaman(t){const m=$('#app main'),l=dulu||'home';dulu=t;posisi.clear();judul();if(t==='home')self.Grafik?.cair(l&&l!==t?8:5,l==='lalu'?1.1:l==='nanti'?-1.1:.5);if(!m||tenang())return;const a=$('#app');a.classList.add('baru');clearTimeout(usai);usai=setTimeout(()=>a.classList.remove('baru'),1700);self.Grafik?.hidupkan();setTimeout(()=>koin($('#app .mrk')),180);if(!l||l===t)return;
+ const dalam=ke(t)>=9||ke(l)>=9,x=(ke(t)>=ke(l)?1:-1)*(dalam?56:110);m.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:dalam?620:560,easing:KURVA});$('#app h1')?.animate([{opacity:0},{opacity:1}],{duration:220})}
 // geser dari tepi kiri untuk kembali, hanya saat dibuka dari ikon supaya tidak bentrok dengan Safari
 let k=null;const ikon=()=>navigator.standalone||matchMedia('(display-mode:standalone)').matches;
 addEventListener('touchstart',e=>{k=null;if(e.touches[0].clientX<26&&ikon()&&!s.open&&$('.kb'))k={x:e.touches[0].clientX,y:e.touches[0].clientY,d:0,on:false}},{passive:true});
@@ -40,9 +44,15 @@ new MutationObserver(l=>{const x=new Set;for(const m of l){const t=m.target;if(t
 // iPhone baru menampilkan efek tekan kalau ada pendengar sentuhan
 document.addEventListener('touchstart',()=>{},{passive:true});
 // tombol bergoyang seperti gel saat ditekan
-const EMPUK='.btn,.kecil,.chips button,.pick button,.petak button,.kartu,.saldo,.gol,button.blok,nav .add,.pad button,.ib,label.file';
+const EMPUK='.gelm button,.bolehb,.dmp,.btn,.kecil,.chips button,.pick button,.petak button,.kartu,.saldo,.gol,button.blok,nav .add,.pad button,.ib,label.file';
 addEventListener('pointerup',e=>{const b=e.target.closest?.(EMPUK);if(b&&!b.disabled&&Math.abs(e.clientX-(turun?.x??0))<10&&Math.abs(e.clientY-(turun?.y??0))<10)gel(b,b.offsetWidth>200?.35:b.offsetWidth>110?.7:1.25)});let turun=null;addEventListener('pointerdown',e=>{turun={x:e.clientX,y:e.clientY}});
 // koin logo melompat lalu mendarat di huruf N
 function koin(h){const k=h?.querySelector('.kn'),m=h?.querySelector('.lgm');if(!k||tenang())return;const y=(a,o,x='')=>({transform:`translateY(${a}px)${x}`,offset:o});k.animate([y(0,0,' scale(1.12,.86)'),{...y(-120,.26,' scale(.1,1.06)'),easing:'ease-in'},{...y(-150,.34,' scale(1,1)'),easing:'ease-in'},{...y(14,.56,' scale(1.2,.78)'),easing:'ease-out'},{...y(-44,.7,' scale(.95,1.05)'),easing:'ease-in'},{...y(6,.84,' scale(1.1,.9)'),easing:'ease-out'},y(0,1)],{duration:1150,easing:'ease-out'});m.animate([{transform:'none',offset:0},{transform:'none',offset:.5},{transform:'scale(1.1,.88)',offset:.58},{transform:'scale(.95,1.07)',offset:.7},{transform:'scale(1.03,.97)',offset:.85},{transform:'none',offset:1}],{duration:1150,easing:'ease-in-out'})}
-self.Gerak={gel,koin,buka,tutup,halaman,catat,angka};
+// geser kiri kanan untuk pindah Kemarin, Hari ini, Nanti
+let q=null;const DIAM='.chips,.cards,.gx,.plot,.spek,input,select,.seg,.pick.baris';
+addEventListener('touchstart',e=>{q=null;if(e.touches.length>1||s.open||!$('.waktu')||e.target.closest?.(DIAM)||!e.target.closest?.('main'))return;q={x:e.touches[0].clientX,y:e.touches[0].clientY,d:0,on:false,w:e.timeStamp}},{passive:true});
+addEventListener('touchmove',e=>{if(!q)return;const x=e.touches[0].clientX-q.x,y=e.touches[0].clientY-q.y;if(!q.on){if(Math.abs(x)<9&&Math.abs(y)<9)return;if(Math.abs(y)>Math.abs(x)*.9){q=null;return}q.on=true}if(e.cancelable)e.preventDefault();const i=URUT.indexOf(kini()),u=(i===0&&x>0)||(i===2&&x<0);q.d=u?x*.25:x;const m=$('#app main');m.style.transform=`translateX(${q.d}px)`;m.style.opacity=1-Math.min(.6,Math.abs(q.d)/innerWidth*.9)},{passive:false});
+const usaiQ=e=>{if(!q?.on){q=null;return}const d=q.d,c=Math.abs(d)/Math.max(1,e.timeStamp-q.w),m=$('#app main'),i=URUT.indexOf(kini());q=null;const n=URUT[i+(d<0?1:-1)];if(e.type==='touchend'&&n&&(Math.abs(d)>70||(Math.abs(d)>26&&c>.45)))return $(`.waktu [data-v=${n}]`)?.click();m.style.transform=m.style.opacity='';if(!tenang())m.animate([{transform:`translateX(${d}px)`},{transform:'none'}],{duration:520,easing:KURVA})};
+addEventListener('touchend',usaiQ);addEventListener('touchcancel',usaiQ);
+self.Gerak={gel,koin,judul,muncul,buka,tutup,halaman,catat,angka};
 })();
