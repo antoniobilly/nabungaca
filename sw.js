@@ -1,6 +1,6 @@
 // Menyimpan seluruh aplikasi di HP supaya bisa dibuka tanpa internet.
 // Naikkan angka versi setiap kali ada file yang diubah.
-const VERSI = 'nabungaca-v23';
+const VERSI = 'nabungaca-v24';
 // Pembaca struk besar, jadi disimpan terpisah dan tidak ikut terhapus saat aplikasi diperbarui.
 const OCR = 'aca-ocr-v1';
 const FILE = ['./', 'manifest.webmanifest', 'gerak.js', 'grafik.js', 'sapa.js', 'font/figtree.woff2', 'i18n.js', 'parse.js', 'pasar.js', 'simpanan.js', 'laporan.js', 'invest.js', 'logoaset.js', 'pdf.js', 'font/figtree-r.ttf', 'font/figtree-b.ttf', 'scan.js', 'excel.js', 'app.js', 'lib/fflate.js', 'lib/template.xlsx', 'logo-180.png', 'logo-192.png', 'logo-512.png'];
