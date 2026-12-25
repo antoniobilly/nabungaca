@@ -1,0 +1,5 @@
+NabungAca memakai pustaka terbuka berikut:
+- Tesseract.js, tesseract.js-core, dan data bahasa Indonesia (Apache License 2.0)
+- fflate (MIT)
+
+Harga emas: logam-mulia-api (iamutaki), gold-api.com, dan open.er-api.com.
