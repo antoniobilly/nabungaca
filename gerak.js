@@ -1,0 +1,39 @@
+// Gerakan antarmuka. Semua fungsi di sini hanya tampilan, tidak menyentuh data.
+(function(){
+const $=(s,r=document)=>r.querySelector(s),tenang=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,KURVA='cubic-bezier(.32,.72,0,1)';
+const posisi=new Map;let kAkhir='';
+// ---------- panel bawah ----------
+function buka(d,k){if(!d.open){posisi.clear();kAkhir=k}else if(k!==kAkhir){kAkhir=k;const i=$('.in',d);if(i&&!tenang())i.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:260,easing:KURVA})}}
+function tutup(d){if(!d.open||tenang())return;const r=d.getBoundingClientRect(),h=d.cloneNode(true),t=document.createElement('div');
+ h.removeAttribute('id');h.removeAttribute('autofocus');h.querySelectorAll('[name]').forEach(e=>e.removeAttribute('name'));const a=d.querySelectorAll('input:not([type=file]),select,textarea');h.querySelectorAll('input:not([type=file]),select,textarea').forEach((e,i)=>{if(a[i])e.value=a[i].value});
+ h.className='hantu';h.inert=true;h.setAttribute('aria-hidden','true');h.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;t.className='tirai';document.body.append(t,h);h.scrollTop=d.scrollTop;d.style.transform='';
+ h.animate([{transform:'none'},{transform:`translateY(${innerHeight-r.top+20}px)`}],{duration:300,easing:'cubic-bezier(.4,0,.7,.3)',fill:'forwards'});t.animate([{opacity:1},{opacity:0}],{duration:280,fill:'forwards'});setTimeout(()=>{h.remove();t.remove()},310)}
+// tarik ke bawah untuk menutup
+const s=$('#sheet');let g=null;
+s.addEventListener('touchstart',e=>{const t=e.target;g=null;if(e.touches.length>1||s.scrollTop>0||t.closest('input,select,textarea,.spek,.pick.baris,.chips'))return;g={x:e.touches[0].clientX,y:e.touches[0].clientY,w:e.timeStamp,d:0,on:false}},{passive:true});
+s.addEventListener('touchmove',e=>{if(!g)return;const x=e.touches[0].clientX-g.x,y=e.touches[0].clientY-g.y;if(!g.on){if(Math.abs(x)<8&&Math.abs(y)<8)return;if(y<=0||Math.abs(x)>y||s.scrollTop>0){g=null;return}g.on=true;g.y+=8}e.preventDefault();g.d=Math.max(0,y);s.style.transform=`translateY(${g.d}px)`},{passive:false});
+const lepas=e=>{if(!g?.on){g=null;return}const cepat=g.d/Math.max(1,e.timeStamp-g.w),d=g.d;g=null;if(e.type==='touchend'&&(d>120||(d>40&&cepat>.5))){const x=$('[aria-label=Tutup],[aria-label=Close]',s);if(x){x.click();s.style.transform='';return}}s.style.transform='';if(!tenang())s.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:320,easing:KURVA})};
+s.addEventListener('touchend',lepas);s.addEventListener('touchcancel',lepas);
+// ---------- pindah halaman ----------
+const URUT=['home','aset','lap','menu'],ke=t=>{const i=URUT.indexOf(t);return i<0?9:i};let dulu='',usai=0;
+function halaman(t){const m=$('#app main'),l=dulu;dulu=t;posisi.clear();if(!m||tenang())return;const a=$('#app');a.classList.add('baru');clearTimeout(usai);usai=setTimeout(()=>a.classList.remove('baru'),750);if(!l||l===t)return;
+ const dalam=ke(t)===9||ke(l)===9,x=(ke(t)>=ke(l)?1:-1)*(dalam?56:22);m.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:dalam?340:260,easing:KURVA});$('#app h1')?.animate([{opacity:0},{opacity:1}],{duration:220})}
+// geser dari tepi kiri untuk kembali, hanya saat dibuka dari ikon supaya tidak bentrok dengan Safari
+let k=null;const ikon=()=>navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+addEventListener('touchstart',e=>{k=null;if(e.touches[0].clientX<26&&ikon()&&!s.open&&$('.kb'))k={x:e.touches[0].clientX,y:e.touches[0].clientY,d:0,on:false}},{passive:true});
+addEventListener('touchmove',e=>{if(!k)return;const x=e.touches[0].clientX-k.x,y=e.touches[0].clientY-k.y;if(!k.on){if(Math.abs(x)<8&&Math.abs(y)<8)return;if(x<=0||Math.abs(y)>x){k=null;return}k.on=true}if(e.cancelable)e.preventDefault();k.d=Math.max(0,x);const m=$('#app main');if(m){m.style.transform=`translateX(${k.d}px)`;m.style.opacity=1-k.d/innerWidth*.6}},{passive:false});
+const usaiGeser=e=>{if(!k?.on){k=null;return}const d=k.d,m=$('#app main');k=null;if(e.type==='touchend'&&d>90)return $('.kb')?.click();if(m){m.style.transform=m.style.opacity='';if(!tenang())m.animate([{transform:`translateX(${d}px)`},{transform:'none'}],{duration:260,easing:KURVA})}};
+addEventListener('touchend',usaiGeser);addEventListener('touchcancel',usaiGeser);
+// ---------- angka besar berjalan ke nilai baru ----------
+const ANGKA='#app .saldo .num,#app .besar',baca=e=>/^-?Rp[\d.]+$/.test(e.textContent.trim())?Number(e.textContent.replace(/[^\d-]/g,'')):null;let jalan=0;
+const catat=()=>[...document.querySelectorAll(ANGKA)].map(e=>e.dataset.n!==undefined?Number(e.dataset.n):baca(e));
+function angka(l){if(tenang())return;cancelAnimationFrame(jalan);const x=[...document.querySelectorAll(ANGKA)].map((e,i)=>({e,a:l[i],z:baca(e),t:e.textContent})).filter(o=>o.a!=null&&o.z!=null&&o.a!==o.z);if(!x.length)return;x.forEach(o=>{o.e.dataset.n=o.z});const m=performance.now(),D=520;
+ const f=w=>{const p=Math.min(1,Math.max(0,(w-m)/D)),q=1-(1-p)**3;x.forEach(o=>{const v=Math.round(o.a+(o.z-o.a)*q);o.e.textContent=p<1?`${v<0?'-':''}Rp${Math.abs(v).toLocaleString('id-ID')}`:o.t;if(p===1)delete o.e.dataset.n});if(p<1)jalan=requestAnimationFrame(f)};f(m)}
+// ---------- tombol pilihan dengan latar yang bergeser ----------
+function geserSeg(e){const b=[...e.children],i=b.findIndex(x=>x.getAttribute('aria-pressed')==='true');if(i<0||!b.length)return e.classList.remove('g');const n=b.map(x=>(x.dataset.a||'')+(x.dataset.v||'')).join(),l=posisi.get(n);posisi.set(n,i);e.style.setProperty('--n',b.length);
+ if(l!==undefined&&l!==i&&!tenang()){e.style.setProperty('--i',l);e.classList.add('g');void getComputedStyle(e,'::before').transform}e.style.setProperty('--i',i);e.classList.add('g')}
+new MutationObserver(l=>{const x=new Set;for(const m of l){const t=m.target;if(t.nodeType!==1)continue;if(t.classList.contains('seg'))x.add(t);m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.classList.contains('seg'))x.add(n);n.querySelectorAll('.seg').forEach(y=>x.add(y))})}x.forEach(e=>{if(e.isConnected&&!e.closest('.hantu'))geserSeg(e)})}).observe(document.body,{childList:true,subtree:true});
+// iPhone baru menampilkan efek tekan kalau ada pendengar sentuhan
+document.addEventListener('touchstart',()=>{},{passive:true});
+self.Gerak={buka,tutup,halaman,catat,angka};
+})();

@@ -2,21 +2,21 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<title>NabungAca</title>
+<title>Nabung!</title>
 <meta name="claude:search" content="Aplikasi pengelola uang pribadi berbahasa Indonesia dan Inggris untuk HP. Pengguna mencatat dengan teks seperti kopi 25k, suara, atau foto struk; kategori ditebak otomatis. Ada rekening, emas, reksa dana, target, pinjaman, split bill, laporan, dan ekspor Excel. Tampilan kaca putih bergaya iOS, warnanya bisa diganti lewat spektrum. Sejenis money manager dan expense tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="NabungAca">
+<meta name="apple-mobile-web-app-title" content="Nabung!">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:light;--bg:#fbfbfc;--ink:#141416;--mut:#636369;--line:#3c3c4322;--track:#3c3c431f;--fill:#7676801c;--soft:#7676801c;--gl:#ffffffb3;--gl2:#fdfdfeb8;--tepi:#ffffff;--sinar:#ffffffcc;--bay:0 8px 28px #1a1a2e14;--acc:var(--ink);--aink:#fff;--pos:#0f6b47;--bad:#b02f27;--tema:#b9bcc8;--tua:30%;--tua2:20%;--cr:1.22}
+:root{color-scheme:light;--bg:#fbfbfc;--ink:#141416;--mut:#636369;--line:#3c3c4322;--track:#3c3c431f;--fill:#7676801c;--soft:#7676801c;--gl:#ffffffb3;--gl2:#fdfdfeb8;--tepi:#ffffff;--sinar:#ffffffcc;--bay:0 8px 28px #1a1a2e14;--acc:var(--ink);--aink:#fff;--pos:#0f6b47;--bad:#b02f27;--tema:#b9bcc8;--tua:30%;--tua2:20%;--cr:1.22;--ibu:var(--gl2)}
 :root[data-tema]{--acc:var(--akl);--bg:color-mix(in srgb,var(--tema) 5%,#fff)}
-@media (prefers-color-scheme:dark){:root[data-look=auto]{color-scheme:dark;--bg:#0d0d0f;--ink:#f5f5f7;--mut:#a5a5ac;--line:#ffffff1f;--track:#ffffff24;--fill:#ffffff17;--soft:#ffffff17;--gl:#ffffff12;--gl2:#1c1c20b8;--tepi:#ffffff26;--sinar:#ffffff1a;--bay:0 10px 30px #0006;--pos:#5cc497;--bad:#f0877c;--tua:26%;--tua2:18%;--cr:1;--acc:var(--ink);--aink:#0d0d0f}:root[data-look=auto][data-tema]{--acc:var(--akd);--aink:#0d0d0f;--bg:color-mix(in srgb,var(--tema) 7%,#0d0d0f)}}
-:root[data-look=gelap]{color-scheme:dark;--bg:#0d0d0f;--ink:#f5f5f7;--mut:#a5a5ac;--line:#ffffff1f;--track:#ffffff24;--fill:#ffffff17;--soft:#ffffff17;--gl:#ffffff12;--gl2:#1c1c20b8;--tepi:#ffffff26;--sinar:#ffffff1a;--bay:0 10px 30px #0006;--pos:#5cc497;--bad:#f0877c;--tua:26%;--tua2:18%;--cr:1;--acc:var(--ink);--aink:#0d0d0f}:root[data-look=gelap][data-tema]{--acc:var(--akd);--aink:#0d0d0f;--bg:color-mix(in srgb,var(--tema) 7%,#0d0d0f)}
+@media (prefers-color-scheme:dark){:root[data-look=auto]{color-scheme:dark;--bg:#0d0d0f;--ink:#f5f5f7;--mut:#a5a5ac;--line:#ffffff1f;--track:#ffffff24;--fill:#ffffff17;--soft:#ffffff17;--gl:#ffffff12;--gl2:#1c1c20b8;--tepi:#ffffff26;--sinar:#ffffff1a;--bay:0 10px 30px #0006;--pos:#5cc497;--bad:#f0877c;--tua:26%;--tua2:18%;--cr:1;--ibu:#ffffff2e;--acc:var(--ink);--aink:#0d0d0f}:root[data-look=auto][data-tema]{--acc:var(--akd);--aink:#0d0d0f;--bg:color-mix(in srgb,var(--tema) 7%,#0d0d0f)}}
+:root[data-look=gelap]{color-scheme:dark;--bg:#0d0d0f;--ink:#f5f5f7;--mut:#a5a5ac;--line:#ffffff1f;--track:#ffffff24;--fill:#ffffff17;--soft:#ffffff17;--gl:#ffffff12;--gl2:#1c1c20b8;--tepi:#ffffff26;--sinar:#ffffff1a;--bay:0 10px 30px #0006;--pos:#5cc497;--bad:#f0877c;--tua:26%;--tua2:18%;--cr:1;--ibu:#ffffff2e;--acc:var(--ink);--aink:#0d0d0f}:root[data-look=gelap][data-tema]{--acc:var(--akd);--aink:#0d0d0f;--bg:color-mix(in srgb,var(--tema) 7%,#0d0d0f)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
@@ -106,14 +106,37 @@ dialog{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-
 .list #saran{margin:0 0 4px;padding:8px 2px}#saran[hidden]{display:none}.ket>span:first-child{color:var(--mut)}.ket .lnk,.ket button{min-height:44px}
 .seg.md{margin-top:12px}.pick.baris{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.pick.baris::-webkit-scrollbar{display:none}.pick.baris button{flex:none}
 .langkah{margin:16px 0 20px;padding-left:22px;line-height:1.5}.langkah li{margin:10px 0;padding-left:4px}
+
+/* gerakan */
+#app{overflow-x:clip}
+dialog[open]{animation:naik .44s cubic-bezier(.32,.72,0,1)}dialog[open]::backdrop{animation:pudar .3s ease-out}
+@keyframes naik{from{transform:translateY(100%)}}@keyframes pudar{from{opacity:0}}
+#sheet .in::before{content:"";display:block;width:38px;height:5px;border-radius:5px;background:var(--track);margin:0 auto 6px}
+html:has(dialog[open]:not(.hantu)){overflow:hidden}
+dialog.hantu{position:fixed;z-index:8;margin:0;max-width:none;max-height:none;animation:none;pointer-events:none;overflow:hidden;background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.hantu .in::before{content:"";display:block;width:38px;height:5px;border-radius:5px;background:var(--track);margin:0 auto 6px}
+.tirai{position:fixed;inset:0;z-index:7;background:#0000002e;pointer-events:none}
+button,label.file{transition:transform .2s cubic-bezier(.3,1.4,.5,1),opacity .2s,background-color .2s,color .2s}
+.btn:active,.kecil:active,.chips button:active,.pick button:active,.petak button:active,.kartu:active,.saldo:active,.gol:active,button.blok:active,label.file:active{transform:scale(.96)}
+nav button:active,.ib:active,.top button:active{transform:scale(.88)}nav .add:active{transform:scale(.9)}
+.pad button:active{transform:scale(1.18);transition-duration:.05s}
+.list button.row:active,.txt:active,.inst button:active{opacity:.45;transition-duration:0s}
+.seg{position:relative}.seg button{position:relative;z-index:1}
+.seg.g::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/var(--n));transform:translateX(calc(var(--i)*100%));transition:transform .34s cubic-bezier(.3,1.15,.4,1);border-radius:11px;background:var(--ibu);box-shadow:0 2px 8px #0000001f,inset 0 1px 0 var(--sinar)}
+.seg.g [aria-pressed=true]{background:none;box-shadow:none}
+.baru .bar i{transform-origin:left;animation:panjang .6s cubic-bezier(.2,.8,.2,1) backwards}.baru .week i{transform-origin:bottom;animation:tinggi .55s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes panjang{from{transform:scaleX(0)}}@keyframes tinggi{from{transform:scaleY(0)}}
+#toast.on{animation:muncul .38s cubic-bezier(.3,1.25,.4,1)}@keyframes muncul{from{opacity:0;transform:translate(-50%,24px) scale(.94)}}
+.cards{scroll-snap-type:x proximity;scroll-padding-left:20px}.cards>*{scroll-snap-align:start}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="app"><header class="top"><div class="wrap row sp"><h1 class="mrk">NabungAca</h1></div></header></div>
+<div id="app"><header class="top"><div class="wrap row sp"><h1 class="mrk">Nabung!</h1></div></header></div>
 <nav aria-label="Menu utama"><div id="nav"></div></nav>
 <dialog id="sheet" aria-label="Formulir"></dialog>
 <div id="toast" role="status"></div>
-<script src="i18n.js"></script>
+<script src="gerak.js"></script><script src="i18n.js"></script>
 <script src="parse.js"></script>
 <script src="scan.js"></script>
 <script src="excel.js"></script>

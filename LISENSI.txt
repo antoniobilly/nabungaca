@@ -1,4 +1,4 @@
-NabungAca memakai pustaka terbuka berikut:
+Nabung! memakai pustaka terbuka berikut:
 - Tesseract.js, tesseract.js-core, dan data bahasa Indonesia (Apache License 2.0)
 - fflate (MIT)
 
