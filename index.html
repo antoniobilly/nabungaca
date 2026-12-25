@@ -246,10 +246,11 @@ nav{background:var(--mg);border:0;border-radius:33px;padding:7px;color:#fff;-web
 .invj{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.invj button{text-align:left;padding:15px 14px;border-radius:20px;background:var(--gl);border:1px solid var(--tepi);box-shadow:var(--bay);display:flex;flex-direction:column;gap:3px}.invj i{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;margin-bottom:8px;background:color-mix(in srgb,var(--iv) 17%,var(--bg));color:color-mix(in srgb,var(--iv) 80%,var(--ink))}.invj i svg{width:20px;height:20px}.invj small{line-height:1.35}
 .invc input{width:130px;flex:none;text-align:right}
 /* ---------- latar sheet dan judul atas: cerah, tanpa garis potong ---------- */
-dialog{background:color-mix(in srgb,var(--bg) 97%,transparent)}dialog::backdrop{background:#23286b24}
+dialog{background:var(--bg)}dialog::backdrop{background:#23286b24}
 .top{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.top::before{content:"";position:absolute;z-index:-1;inset:0 0 -16px;pointer-events:none;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);-webkit-mask:linear-gradient(#000 68%,#0000);mask:linear-gradient(#000 68%,#0000)}
 @media (prefers-reduced-transparency:reduce){.top::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}}
 .skel{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;font-size:15px;color:var(--mut)}.skel b{color:var(--ink);font-weight:700}.skel svg{width:14px;height:14px}.ktg{font-size:14px;line-height:1.4;max-width:300px;margin:8px auto 0!important;text-wrap:balance}
+.lg.asli{object-fit:contain;background:#fff;padding:3px;box-sizing:border-box}.lg.gmb{color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg))}.lg.gmb svg{width:55%;height:55%}.pilh .lg{display:inline-grid;width:22px;height:22px;border-radius:7px;font-size:8px;margin:0 7px 0 -5px;padding:1px;vertical-align:-6px}.pilh span.lg svg{width:14px;height:14px}.lgn{display:flex;align-items:center;gap:10px}.lgn .lg{width:32px;height:32px;border-radius:9px;font-size:10px}
 /* ---------- meja: tampilan di laptop, aplikasinya di dalam bingkai HP ---------- */
 .meja{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:clamp(48px,8vw,136px);padding:24px 40px;box-sizing:border-box;background:linear-gradient(135deg,#f5f7ff,#e1e8ff 58%,#dad2ff);color:#15162b;-webkit-user-select:text;user-select:text}
 body:has(.meja){padding:0}body:has(.meja)::before{display:none}
@@ -280,6 +281,7 @@ document.write(`<main class="meja${gelap?' gelap':''}"><div><h1>Nabung<i>!</i></
 <script src="pdf.js"></script>
 <script src="simpanan.js"></script>
 <script src="laporan.js"></script>
+<script src="logoaset.js"></script>
 <script src="invest.js"></script>
 <script src="app.js"></script>
 </body>

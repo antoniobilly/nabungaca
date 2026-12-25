@@ -5,3 +5,6 @@ Nabung! memakai pustaka terbuka berikut:
 Harga emas: logam-mulia-api (iamutaki), gold-api.com, dan open.er-api.com.
 Harga kripto dan mata uang asing: Coinbase. Cadangan: Binance dan Exchange Rate API (https://www.exchangerate-api.com).
 Figtree, font oleh Erik Kennedy (SIL Open Font License 1.1)
+
+Ikon kripto: cryptocurrency-icons (CC0 1.0). Bendera: flag-icons oleh Panayiotis Lipiridis (MIT).
+Logo bank, e-wallet, dan aplikasi lain diambil dari ikon situs resminya lewat favicon.vemetric.com dan icon.horse saat aplikasi dibuka. Logo dan merek itu milik pemiliknya masing-masing dan dipakai hanya sebagai penanda. Nabung! tidak berafiliasi dengan mereka.
