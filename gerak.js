@@ -16,7 +16,7 @@ const lepas=e=>{if(!g?.on){g=null;return}const cepat=g.d/Math.max(1,e.timeStamp-
 s.addEventListener('touchend',lepas);s.addEventListener('touchcancel',lepas);
 // ---------- pindah halaman ----------
 const URUT=['home','aset','lap','menu'],ke=t=>{const i=URUT.indexOf(t);return i<0?9:i};let dulu='',usai=0;
-function halaman(t){const m=$('#app main'),l=dulu;dulu=t;posisi.clear();if(!m||tenang())return;const a=$('#app');a.classList.add('baru');clearTimeout(usai);usai=setTimeout(()=>a.classList.remove('baru'),750);if(!l||l===t)return;
+function halaman(t){const m=$('#app main'),l=dulu;dulu=t;posisi.clear();if(!m||tenang())return;const a=$('#app');a.classList.add('baru');clearTimeout(usai);usai=setTimeout(()=>a.classList.remove('baru'),1300);if(!l||l===t)return;
  const dalam=ke(t)===9||ke(l)===9,x=(ke(t)>=ke(l)?1:-1)*(dalam?56:22);m.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:dalam?340:260,easing:KURVA});$('#app h1')?.animate([{opacity:0},{opacity:1}],{duration:220})}
 // geser dari tepi kiri untuk kembali, hanya saat dibuka dari ikon supaya tidak bentrok dengan Safari
 let k=null;const ikon=()=>navigator.standalone||matchMedia('(display-mode:standalone)').matches;
