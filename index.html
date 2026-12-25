@@ -240,6 +240,11 @@ nav{background:var(--mg);border:0;border-radius:33px;padding:7px;color:#fff;-web
 .thn .sp{gap:10px}.thn .sp>span:first-child{min-width:0;flex:1}.thn .sp>.amt{flex:none}
 .cth{font-style:normal;font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border-radius:8px;padding:2px 7px;margin-left:6px;vertical-align:1px}
 @media(max-width:350px){.lini .kiri{flex-wrap:wrap;gap:2px 8px}.lini .tglk{width:34px}.lini .kiri>.grow{flex:1 1 calc(100% - 60px);min-width:0}.lini .kiri>.amt{margin-left:42px;font-size:14px}.lini .kiri .nm{white-space:normal}}
+.iv-rd{--iv:var(--c-fund)}.iv-saham{--iv:var(--c-kripto)}.iv-obli{--iv:var(--c-cash)}.iv-depo{--iv:var(--c-bank)}.komp .iv-rd,.komp .iv-saham,.komp .iv-obli,.komp .iv-depo,.kete i[class^=iv-]{background:var(--iv)!important}
+.invr .nm{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.invr .amt{text-align:right;flex:none}.invr .amt small{display:block;font-weight:500}.invr small{display:block}.usang{color:#a35a00!important}:root[data-look=gelap] .usang{color:#f0a94a!important}
+.lini .nm{white-space:normal}.blok.row{display:flex;align-items:center;gap:12px}.cekh{margin-top:14px;width:100%;text-align:left}.jln{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:18px}.jln i{display:block;height:100%;border-radius:9px;background:var(--acc)}.jlk{margin-top:6px}.awasi{margin-top:12px;padding:11px 14px;border-radius:15px;background:color-mix(in srgb,#d98200 14%,var(--bg));font-size:14px;line-height:1.4}
+.invj{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.invj button{text-align:left;padding:15px 14px;border-radius:20px;background:var(--gl);border:1px solid var(--tepi);box-shadow:var(--bay);display:flex;flex-direction:column;gap:3px}.invj i{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;margin-bottom:8px;background:color-mix(in srgb,var(--iv) 17%,var(--bg));color:color-mix(in srgb,var(--iv) 80%,var(--ink))}.invj i svg{width:20px;height:20px}.invj small{line-height:1.35}
+.invc input{width:130px;flex:none;text-align:right}
 </style>
 </head>
 <body>
@@ -255,6 +260,7 @@ nav{background:var(--mg);border:0;border-radius:33px;padding:7px;color:#fff;-web
 <script src="pdf.js"></script>
 <script src="simpanan.js"></script>
 <script src="laporan.js"></script>
+<script src="invest.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
