@@ -82,7 +82,7 @@ function rekening(s,ctx){
   for(const n of nm){const m=s.match(new RegExp('(?:\\b(?:pakai|pake|via|dari|dr|lewat|ke|di|with|using|from|to)\\s+)?(?<![a-z0-9])'+rx(n)+'(?![a-z0-9])'));if(m)l.push({a,i:m.index,t:m[0],ke:/^(ke|to)\s/.test(m[0]),n})}}
  l.sort((x,y)=>x.i-y.i||y.t.length-x.t.length);const seen=new Set();return l.filter(x=>!seen.has(x.a.id)&&!l.some(y=>y!==x&&y.n.length>x.n.length&&y.n.includes(x.n))&&seen.add(x.a.id))}
 
-// siapa menalangi siapa: "bayarin rani makan 50k", "rani bayarin makan 50k", "makan 50k dibayarin rani"
+// siapa menalangi siapa: "bayarin billy makan 50k", "billy bayarin makan 50k", "makan 50k dibayarin billy"
 const BY='(?:bayarin|talangin|nalangin|talangi|nalangi)',AKU=/^(aku|saya|gue|gw|i|me|my|punyaku|dulu|dong|ya)$/;
 function talang(s,ctx,r){
  const kenal=(ctx.orang||[]).map(low),adaKenal=w=>kenal.some(n=>n===w||n.split(' ')[0]===w),nm=w=>!!w&&w.length>1&&!/\d/.test(w)&&!AKU.test(w)&&!r.some(x=>x.n.split(' ').includes(w))&&(adaKenal(w)||(!DIAM.has(w)&&!kategori(w,ctx,'out',true)));
@@ -97,7 +97,7 @@ function talang(s,ctx,r){
  if(wb&&nm(wb)){const a=m.index+m[0].length+kb[0].length-wb.length;return selesai(wb,a,lengkap(wb,s.slice(a+wb.length)))}
  const awal=wd&&dpn.trim().split(' ').length===1;
  if(wd&&nm(wd)&&(awal||adaKenal(wd))){const x=lengkap(wd,'');return{tl:'aku',who:x.n,s:dpn.replace(/([a-z]+)\s*$/,' ')+blk.replace(/^\s+(aku|saya|gue|gw)\b/,' ')}}
- // "bayarin makan rani 50k": nama ada setelah barangnya
+ // "bayarin makan billy 50k": nama ada setelah barangnya
  if(wb&&!AKU.test(wb)){const k=blk.trim().split(' ').filter(Boolean),i=k.findIndex((w,i)=>i>0&&adaKenal(w));if(i>0)return{tl:'dia',tbm:2,who:lengkap(k[i],'').n,s:dpn+' '+k.filter((_,j)=>j!==i).join(' ')}}
  return{tl:'dia',tbm:2,who:'',s:dpn.replace(/\b(aku|saya|gue|gw|i)\s*$/,' ')+' '+blk}}
 

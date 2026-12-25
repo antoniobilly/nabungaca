@@ -1,6 +1,10 @@
 // Gerakan antarmuka. Semua fungsi di sini hanya tampilan, tidak menyentuh data.
 (function(){
-const $=(s,r=document)=>r.querySelector(s),tenang=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,KURVA='cubic-bezier(.32,.72,0,1)';
+const $=(s,r=document)=>r.querySelector(s),tenang=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,KURVA0='cubic-bezier(.32,.72,0,1)',bisa=self.CSS?.supports?.('transition-timing-function','linear(0,1)');
+const pegas=(z,n)=>{if(!bisa)return'';const w=2*Math.PI*n,d=w*Math.sqrt(1-z*z),o=[];for(let i=0;i<=48;i++){const t=i/48;o.push(i===48?1:+(1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))).toFixed(4))}return`linear(${o.join(',')})`};
+// gel: memantul beberapa kali. lembut: hampir tidak memantul
+const GEL=pegas(.3,3.1)||'cubic-bezier(.3,1.6,.5,1)',KURVA=pegas(.62,1.75)||KURVA0;if(bisa){const e=document.documentElement.style;e.setProperty('--gel',GEL);e.setProperty('--lembut',KURVA)}
+function gel(e,k=1){if(!e||tenang())return;const s=(a,b)=>({transform:`scale(${1+a*k},${1+b*k})`});e.animate([s(0,0),{...s(.07,-.09),offset:.16},{...s(-.045,.06),offset:.36},{...s(.025,-.03),offset:.56},{...s(-.012,.014),offset:.76},s(0,0)],{duration:680,easing:'ease-in-out'})}
 const posisi=new Map;let kAkhir='';
 // ---------- panel bawah ----------
 function buka(d,k){if(!d.open){posisi.clear();kAkhir=k}else if(k!==kAkhir){kAkhir=k;const i=$('.in',d);if(i&&!tenang())i.animate([{opacity:0,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:260,easing:KURVA})}}
@@ -16,8 +20,8 @@ const lepas=e=>{if(!g?.on){g=null;return}const cepat=g.d/Math.max(1,e.timeStamp-
 s.addEventListener('touchend',lepas);s.addEventListener('touchcancel',lepas);
 // ---------- pindah halaman ----------
 const URUT=['home','aset','lap','menu'],ke=t=>{const i=URUT.indexOf(t);return i<0?9:i};let dulu='',usai=0;
-function halaman(t){const m=$('#app main'),l=dulu;dulu=t;posisi.clear();if(!m||tenang())return;const a=$('#app');a.classList.add('baru');clearTimeout(usai);usai=setTimeout(()=>a.classList.remove('baru'),1300);if(!l||l===t)return;
- const dalam=ke(t)===9||ke(l)===9,x=(ke(t)>=ke(l)?1:-1)*(dalam?56:22);m.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:dalam?340:260,easing:KURVA});$('#app h1')?.animate([{opacity:0},{opacity:1}],{duration:220})}
+function halaman(t){const m=$('#app main'),l=dulu;dulu=t;posisi.clear();if(!m||tenang())return;const a=$('#app');a.classList.add('baru');clearTimeout(usai);usai=setTimeout(()=>a.classList.remove('baru'),1700);self.Grafik?.hidupkan();if(!l||l===t)return;
+ const dalam=ke(t)===9||ke(l)===9,x=(ke(t)>=ke(l)?1:-1)*(dalam?56:22);m.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:dalam?620:560,easing:KURVA});gel($('#nav [aria-current] svg'),2.4);$('#app h1')?.animate([{opacity:0},{opacity:1}],{duration:220})}
 // geser dari tepi kiri untuk kembali, hanya saat dibuka dari ikon supaya tidak bentrok dengan Safari
 let k=null;const ikon=()=>navigator.standalone||matchMedia('(display-mode:standalone)').matches;
 addEventListener('touchstart',e=>{k=null;if(e.touches[0].clientX<26&&ikon()&&!s.open&&$('.kb'))k={x:e.touches[0].clientX,y:e.touches[0].clientY,d:0,on:false}},{passive:true});
@@ -35,5 +39,8 @@ function geserSeg(e){const b=[...e.children],i=b.findIndex(x=>x.getAttribute('ar
 new MutationObserver(l=>{const x=new Set;for(const m of l){const t=m.target;if(t.nodeType!==1)continue;if(t.classList.contains('seg'))x.add(t);m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.classList.contains('seg'))x.add(n);n.querySelectorAll('.seg').forEach(y=>x.add(y))})}x.forEach(e=>{if(e.isConnected&&!e.closest('.hantu'))geserSeg(e)})}).observe(document.body,{childList:true,subtree:true});
 // iPhone baru menampilkan efek tekan kalau ada pendengar sentuhan
 document.addEventListener('touchstart',()=>{},{passive:true});
-self.Gerak={buka,tutup,halaman,catat,angka};
+// tombol bergoyang seperti gel saat ditekan
+const EMPUK='.btn,.kecil,.chips button,.pick button,.petak button,.kartu,.saldo,.gol,button.blok,nav .add,.pad button,.ib,label.file';
+addEventListener('pointerup',e=>{const b=e.target.closest?.(EMPUK);if(b&&!b.disabled&&Math.abs(e.clientX-(turun?.x??0))<10&&Math.abs(e.clientY-(turun?.y??0))<10)gel(b,b.offsetWidth>200?.35:b.offsetWidth>110?.7:1.25)});let turun=null;addEventListener('pointerdown',e=>{turun={x:e.clientX,y:e.clientY}});
+self.Gerak={gel,buka,tutup,halaman,catat,angka};
 })();
