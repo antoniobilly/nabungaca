@@ -14,7 +14,7 @@ root.Excel={async buat({tahun,info,tx,aset,target}){
  d=set(set(set(set(d,'B25',T[0]),'C25',T[1]),'D25',T[2]),'E25',T[0]-T[1]);d=set(set(set(d,'C6',T[0]),'E6',T[1]),'G6',T[2]);
  const by={};tx.forEach(w=>{if(w[1]==='Keluar')by[w[2]]=(by[w[2]]||0)+(Y(w)?w[5]:0)});const kt=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,20);
  for(let i=0;i<20;i++)d=set(set(d,'G'+(13+i),kt[i]?.[0]??null),'H'+(13+i),kt[i]?.[1]??0);
- ['Bank','E-wallet','Tunai','Emas','Reksa dana','Lainnya','Piutang','Utang'].forEach((k,i)=>{d=set(d,'K'+(13+i),aset.reduce((a,w)=>a+(w[0]===k?w[5]:0),0))});d=set(d,'A6',aset.reduce((a,w)=>a+w[5],0));t(1,d);
+ ['Bank','E-wallet','Tunai','Emas','Reksa dana','Lainnya','Kripto','Mata uang asing','Piutang','Utang'].forEach((k,i)=>{d=set(d,'K'+(13+i),aset.reduce((a,w)=>a+(w[0]===k?w[5]:0),0))});d=set(d,'A6',aset.reduce((a,w)=>a+w[5],0));t(1,d);
  const S=(n,rows)=>t(n,set(baris(g(n),rows.length?rows:[[]]),'A2',info));
  S(2,tx.slice(0,5000).map(w=>[seri(w[0]),...w.slice(1)]));S(3,aset.slice(0,200));S(4,target.map(w=>[...w.slice(0,5),seri(w[5]),w[6]]));
  return fflate.zipSync(z,{level:6})}};

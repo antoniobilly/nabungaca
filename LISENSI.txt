@@ -3,4 +3,5 @@ Nabung! memakai pustaka terbuka berikut:
 - fflate (MIT)
 
 Harga emas: logam-mulia-api (iamutaki), gold-api.com, dan open.er-api.com.
+Harga kripto dan mata uang asing: Coinbase. Cadangan: Binance dan Exchange Rate API (https://www.exchangerate-api.com).
 Figtree, font oleh Erik Kennedy (SIL Open Font License 1.1)
