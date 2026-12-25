@@ -20,7 +20,7 @@ const lepas=e=>{if(!g?.on){g=null;return}const cepat=g.d/Math.max(1,e.timeStamp-
 s.addEventListener('touchend',lepas);s.addEventListener('touchcancel',lepas);
 // ---------- pindah halaman ----------
 const URUT=['home','aset','lap','menu'],ke=t=>{const i=URUT.indexOf(t);return i<0?9:i};let dulu='',usai=0;
-function halaman(t){const m=$('#app main'),l=dulu;dulu=t;posisi.clear();if(!m||tenang())return;const a=$('#app');a.classList.add('baru');clearTimeout(usai);usai=setTimeout(()=>a.classList.remove('baru'),1700);self.Grafik?.hidupkan();if(!l||l===t)return;
+function halaman(t){const m=$('#app main'),l=dulu;dulu=t;posisi.clear();if(!m||tenang())return;const a=$('#app');a.classList.add('baru');clearTimeout(usai);usai=setTimeout(()=>a.classList.remove('baru'),1700);self.Grafik?.hidupkan();setTimeout(()=>koin($('#app .mrk')),180);if(!l||l===t)return;
  const dalam=ke(t)===9||ke(l)===9,x=(ke(t)>=ke(l)?1:-1)*(dalam?56:22);m.animate([{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],{duration:dalam?620:560,easing:KURVA});gel($('#nav [aria-current] svg'),2.4);$('#app h1')?.animate([{opacity:0},{opacity:1}],{duration:220})}
 // geser dari tepi kiri untuk kembali, hanya saat dibuka dari ikon supaya tidak bentrok dengan Safari
 let k=null;const ikon=()=>navigator.standalone||matchMedia('(display-mode:standalone)').matches;
@@ -42,5 +42,7 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 // tombol bergoyang seperti gel saat ditekan
 const EMPUK='.btn,.kecil,.chips button,.pick button,.petak button,.kartu,.saldo,.gol,button.blok,nav .add,.pad button,.ib,label.file';
 addEventListener('pointerup',e=>{const b=e.target.closest?.(EMPUK);if(b&&!b.disabled&&Math.abs(e.clientX-(turun?.x??0))<10&&Math.abs(e.clientY-(turun?.y??0))<10)gel(b,b.offsetWidth>200?.35:b.offsetWidth>110?.7:1.25)});let turun=null;addEventListener('pointerdown',e=>{turun={x:e.clientX,y:e.clientY}});
-self.Gerak={gel,buka,tutup,halaman,catat,angka};
+// koin logo melompat lalu mendarat di huruf N
+function koin(h){const k=h?.querySelector('.kn'),m=h?.querySelector('.lgm');if(!k||tenang())return;const y=(a,o,x='')=>({transform:`translateY(${a}px)${x}`,offset:o});k.animate([y(0,0,' scale(1.12,.86)'),{...y(-120,.26,' scale(.1,1.06)'),easing:'ease-in'},{...y(-150,.34,' scale(1,1)'),easing:'ease-in'},{...y(14,.56,' scale(1.2,.78)'),easing:'ease-out'},{...y(-44,.7,' scale(.95,1.05)'),easing:'ease-in'},{...y(6,.84,' scale(1.1,.9)'),easing:'ease-out'},y(0,1)],{duration:1150,easing:'ease-out'});m.animate([{transform:'none',offset:0},{transform:'none',offset:.5},{transform:'scale(1.1,.88)',offset:.58},{transform:'scale(.95,1.07)',offset:.7},{transform:'scale(1.03,.97)',offset:.85},{transform:'none',offset:1}],{duration:1150,easing:'ease-in-out'})}
+self.Gerak={gel,koin,buka,tutup,halaman,catat,angka};
 })();
