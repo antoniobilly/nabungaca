@@ -428,7 +428,7 @@ function selesaiMulai(){const o=sh.o,p=sh.pola,s=fresh();for(const k of['look','
 const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))),dec=s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0))));
 function news(){const p=period(),o={n:S.name||'Pasangan',t:today(),lv:S.share,g:[],j:S.goals.filter(g=>g.joint).map(g=>[g.id,g.name,g.target,g.due,own(g)])};if(S.share!=='bersama')o.g=S.goals.filter(g=>!g.joint).map(g=>[g.name,own(g),g.target,g.due]);if(S.share==='semua'){const m={};S.tx.forEach(t=>{if(t.type==='out'&&t.date>=p.a&&t.date<=p.z){const n=tcat(t).name;m[n]=(m[n]||0)+t.amt}});o.c=Object.entries(m).sort((a,b)=>b[1]-a[1])}
  return`${L('Kabar tabungan dari','Savings update from')} ${o.n}, ${tgl(o.t,1)}\n${[...o.j.map(x=>`${x[1]}: setoranku ${rp(x[4])}`),...o.g.map(x=>`${x[0]}: ${rp(x[1])} dari ${rp(x[2])}`)].join('\n')}\n\n${L('Buka aplikasi Nabung!, pilih Target, Duet, Masukkan kode, lalu tempel pesan ini:','Open the Nabung! app, choose Goals, Duet, Enter code, then paste this message:')}\nNABUNGACA1.${enc(o)}`}
-const diMeja=self!==top&&(()=>{try{return!!parent.document.querySelector('.meja')}catch{return false}})(),inFrame=self!==top&&!diMeja;
+const diMeja=self!==top&&(()=>{try{return!!parent.document.querySelector('.meja')}catch{return false}})(),inFrame=self!==top&&!diMeja;if(diMeja)document.documentElement.classList.add('dm');
 async function berkas(f,judul,info){siapFile=f;sh={k:'file'};show(`${bar(judul)}<p style="margin:6px 0 14px">${info}</p><button class="btn wide" data-a="simpanfile">Simpan atau kirim file</button><div class="err" id="f-err" role="status"></div>`)}
 // ---------- split bill ----------
 const peserta=()=>['',...sh.org.map(o=>o.n)];

@@ -254,11 +254,12 @@ dialog{background:var(--bg)}dialog::backdrop{background:#23286b24}
 /* ---------- meja: tampilan di laptop, aplikasinya di dalam bingkai HP ---------- */
 .meja{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:clamp(48px,8vw,136px);padding:24px 40px;box-sizing:border-box;background:linear-gradient(135deg,#f5f7ff,#e1e8ff 58%,#dad2ff);color:#15162b;-webkit-user-select:text;user-select:text}
 body:has(.meja){padding:0}body:has(.meja)::before{display:none}
-.meja iframe{flex:none;display:block;width:390px;height:clamp(520px,calc(100vh - 48px),844px);box-sizing:content-box;border:8px solid #fdfdff;border-radius:46px;background:#fff;box-shadow:0 24px 54px #2b31823d}
-.meja>div{max-width:400px}.meja h1{font-size:clamp(56px,6.4vw,92px);font-weight:800;letter-spacing:-.045em;line-height:1}.meja h1 i{font-style:normal;color:#e08a00}
+.meja iframe{flex:none;display:block;width:390px;height:clamp(420px,calc(100vh - 64px),844px);box-sizing:content-box;border:8px solid #fdfdff;border-radius:46px;background:#fff;box-shadow:0 24px 54px #2b31823d}
+html.dm,html.dm *{scrollbar-width:none}html.dm::-webkit-scrollbar,html.dm *::-webkit-scrollbar{display:none}.meja>div{max-width:400px}.meja h1{font-size:clamp(56px,6.4vw,92px);font-weight:800;letter-spacing:-.045em;line-height:1}.meja h1 i{font-style:normal;color:#e08a00}
 .meja .inti{font-size:25px;font-weight:600;line-height:1.3;letter-spacing:-.015em;margin-top:18px;text-wrap:balance}.meja .ket{font-size:16.5px;line-height:1.5;color:#4a4f70;margin-top:14px}
 .meja .hpk{display:flex;align-items:center;gap:18px;margin-top:34px}.meja .hpk svg{flex:none;width:116px;height:116px;padding:15px;border-radius:20px;background:#fff;overflow:visible}.meja .hpk p{font-size:16px;line-height:1.45;color:#4a4f70}.meja .hpk b{display:block;color:#15162b;font-size:17.5px}
 .meja.gelap{background:linear-gradient(150deg,#2b3aa8,#1c1b4d 52%,#30105f);color:#f3f5ff}.meja.gelap iframe{border-color:#2a2b45;background:#0d0d0f}.meja.gelap h1 i{color:#ffc233}.meja.gelap .ket,.meja.gelap .hpk p{color:#cdd4ff}.meja.gelap .hpk b{color:#f3f5ff}
+@media(max-height:600px){.meja h1{font-size:60px}.meja .hpk{margin-top:22px}}
 @media(max-width:819px){.meja{padding:0;gap:0}.meja>div{display:none}.meja iframe{width:100vw;height:100dvh;border:0;border-radius:0}}
 </style>
 </head>
