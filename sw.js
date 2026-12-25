@@ -1,9 +1,9 @@
 // Menyimpan seluruh aplikasi di HP supaya bisa dibuka tanpa internet.
 // Naikkan angka versi setiap kali ada file yang diubah.
-const VERSI = 'nabungaca-v13';
+const VERSI = 'nabungaca-v14';
 // Pembaca struk besar, jadi disimpan terpisah dan tidak ikut terhapus saat aplikasi diperbarui.
 const OCR = 'aca-ocr-v1';
-const FILE = ['./', 'manifest.webmanifest', 'gerak.js', 'grafik.js', 'sapa.js', 'font/figtree.woff2', 'i18n.js', 'parse.js', 'pasar.js', 'scan.js', 'excel.js', 'app.js', 'lib/fflate.js', 'lib/template.xlsx', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const FILE = ['./', 'manifest.webmanifest', 'gerak.js', 'grafik.js', 'sapa.js', 'font/figtree.woff2', 'i18n.js', 'parse.js', 'pasar.js', 'simpanan.js', 'laporan.js', 'pdf.js', 'font/figtree-r.ttf', 'font/figtree-b.ttf', 'scan.js', 'excel.js', 'app.js', 'lib/fflate.js', 'lib/template.xlsx', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSI).then(c => c.addAll(FILE.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));

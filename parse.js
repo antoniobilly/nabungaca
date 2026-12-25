@@ -3,8 +3,8 @@
 const SAT={nol:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10,sebelas:11,seratus:100};
 const SLANG={goceng:'5 ribu',ceban:'10 ribu',noban:'20 ribu',goban:'50 ribu',gocap:'50 ribu',seceng:'1 ribu',seribu:'1 ribu',sejuta:'1 juta'};
 const KATA={
- makan:'makan makanan maem mam sarapan brunch lunch dinner breakfast meal food nasi nasgor ayam bebek ikan lele bakso baso mie mi soto sate pecel rawon rendang gudeg gado ketoprak lontong lontongan bubur martabak seblak warteg warung warkop padang geprek penyet seafood resto restoran restaurant rm sushi ramen udon burger pizza steak kebab shabu suki dimsum bento katering catering prasmanan lauk sayur sup capcay kwetiau bihun pempek batagor siomay telur tahu tempe gofood grabfood shopeefood mcd mcdonald kfc hokben hokaben solaria gacoan richeese wingstop marugame yoshinoya rice chicken noodle potluck bukber',
- kopi:'kopi coffee cafe kafe ngafe ngopi nongkrong nongki hangout jajan jajanan snack snacks camilan cemilan ngemil boba bubble teh tea thai es dessert pudding roti bread kue cake cookies donat croissant gorengan pisang cilok cireng cimol coklat cokelat susu matcha latte americano cappuccino espresso jus juice smoothie starbucks sbux kenangan janji jiwa fore tomoro excelso chatime mixue koi haus dumdum tuku kopken gelato eskrim icecream keripik permen minum minuman',
+ makan:'makan makanan maem mam sarapan brunch lunch dinner breakfast meal food nasi nasgor popcorn ayam bebek ikan lele bakso baso mie mi soto sate pecel rawon rendang gudeg pentol gado ketoprak lontong lontongan bubur martabak seblak warteg warung warkop padang geprek penyet seafood resto restoran restaurant rm sushi ramen udon burger pizza steak kebab shabu suki dimsum bento katering catering prasmanan lauk sayur sup capcay kwetiau bihun pempek batagor siomay telur tahu tempe gofood grabfood shopeefood mcd mcdonald kfc hokben hokaben solaria gacoan richeese wingstop marugame yoshinoya rice chicken noodle potluck bukber',
+ kopi:'kopi coffee cafe kafe ngafe ngopi nongkrong nongki hangout jajan jajanan snack snacks camilan cemilan ngemil boba bubble teh tea thai es dessert pudding roti bread kue cake cookies donat croissant gorengan pisang cilok cireng cimol coklat cokelat susu matcha latte americano cappuccino espresso jus juice smoothie starbucks sbux kenangan janji jiwa fore tomoro excelso chatime mixue koi haus dumdum tuku kopken gelato eskrim icecream keripik permen minum minuman aqua',
  bensin:'bensin bbm pertamax pertalite solar shell spbu pertamina fuel gasoline petrol dexlite',
  travel:'pesawat flight garuda lion citilink airasia batik sriwijaya kapal ferry travel hotel villa airbnb traveloka agoda staycation liburan holiday vacation wisata pantai kebun museum wahana dufan bagasi visa paspor oleholeh koper',
  jalan:'ojek ojol gojek goride gocar grab grabbike grabcar maxim indrive parkir parking tol toll etoll emoney busway bus damri angkot becak bajaj kereta train krl kai mrt lrt tiket ticket taksi taxi bluebird transport transportasi ongkos servis service bengkel oli ban motor mobil transjakarta rental ride',
@@ -13,21 +13,29 @@ const KATA={
  infaq:'infaq infak sedekah shodaqoh sodakoh zakat donasi donation amal wakaf qurban kurban kolekte persembahan perpuluhan sumbangan kitabisa charity',
  listrik:'listrik pln electricity',
  internet:'internet wifi indihome biznet pulsa kuota data telkomsel xl axis tri indosat smartfren byu firstmedia myrepublic roaming',
- langganan:'netflix spotify disney vidio viu wetv iqiyi youtube prime langganan subscription icloud canva chatgpt claude zoom gym fitness hbo joox notion',
- bioskop:'nonton movie film bioskop cinema cgv xxi cinepolis popcorn',
- rawat:'skincare makeup kosmetik lipstik lipstick cushion bedak sunscreen serum toner moisturizer facewash masker parfum perfume deodorant shampoo sampo pembalut salon barber barbershop cukur potong rambut haircut creambath smoothing nail kuku facial spa pijat massage watsons guardian sociolla obat medicine apotek apotik kimia farma dokter doctor klinik clinic hospital rs puskesmas vitamin suplemen gigi behel yoga pilates lab vaksin halodoc',
- rumah:'osave kos kost kosan kontrakan sewa rent rumah air pdam galon gas elpiji lpg by.u laundry loundry cuci setrika iuran ipl kebersihan sampah bpjs asuransi pajak pbb perabot sapu ember lampu kasur bantal sprei water bill gas elpiji sembako beras minyak gula sabun deterjen tisu tissue groceries pasar superindo hypermart transmart carrefour lottemart indomaret indomart alfamart alfa alfamidi minimarket swalayan supermarket mart ikea ace azko household furniture piring gelas panci kompor',
+ langganan:'netflix spotify disney vidio viu wetv iqiyi youtube prime langganan subscription icloud canva chatgpt claude zoom hbo joox notion adobe',
+ bioskop:'nonton movie film bioskop cinema cgv xxi cinepolis',
+ rawat:'skincare makeup kosmetik lipstik lipstick cushion bedak sunscreen serum toner moisturizer facewash masker parfum perfume deodorant shampoo sampo pembalut salon barber barbershop cukur potong rambut haircut creambath smoothing nail kuku facial spa pijat massage watsons guardian sociolla obat medicine apotek apotik kimia farma dokter doctor klinik clinic hospital rs puskesmas vitamin suplemen gigi behel yoga pilates lab vaksin halodoc gym fitness bpjs',
+ rumah:'osave kos kost kosan kontrakan sewa rent rumah air pdam galon gas elpiji lpg by.u laundry loundry cuci setrika iuran ipl kebersihan sampah asuransi pajak pbb perabot sapu ember lampu kasur bantal sprei water bill gas elpiji sembako beras minyak gula sabun deterjen tisu tissue groceries pasar superindo hypermart transmart carrefour lottemart indomaret indomart alfamart alfa alfamidi minimarket swalayan supermarket mart ikea ace azko household furniture piring gelas panci kompor',
  belanja:'belanja shopping shopee tokopedia tokped lazada tiktok blibli zalora olshop online ranch kkv informa paket cod mall charger casing headset earphone',
  hibur:'game games gaming steam mobile legend mlbb diamond valorant genshin roblox playstation ps konser concert festival karaoke main billiard bowling badminton futsal padel tenis renang novel komik hobi photobooth',
+ keluarga:'ortu orangtua keluarga ponakan keponakan',
+ cicilan:'cicilan cicil nyicil angsuran paylater spaylater gopaylater kredivo akulaku spinjam pinjol kpr leasing',
  kuliah:'kuliah kampus kampus college sekolah spp ukt buku book books print ngeprint fotokopi fotocopy fc scan jilid laminating skripsi proposal modul kursus course kelas class les bimbel seminar webinar workshop sertifikat sertifikasi toefl ielts ujian wisuda toga atk pulpen pensil spidol kertas binder gramedia laptop flashdisk mouse keyboard kerja kantor kas organisasi himpunan'};
 // Kategori pengganti kalau kategori aslinya tidak ada di daftar pengguna.
 const GANTI={kopi:['makan'],bensin:['jalan'],travel:['jalan'],listrik:['rumah'],internet:['rumah'],bioskop:['hibur'],langganan:['hibur'],hadiah:['belanja'],fashion:['belanja']};
-const FRASA=[[/\b(go|grab|shopee) ?food\b/,'makan'],[/\b(top ?up|voucher|beli) (game|diamond|steam|ml)\b|\bmobile legends?\b/,'hibur'],[/\btoken listrik\b|\b(bayar|token) (listrik|pln)\b/,'listrik'],[/\bpaket (data|internet|kuota)\b/,'internet'],[/\bair (pdam|galon)\b|\bbayar (air|gas)\b|\bgas (elpiji|lpg|melon)\b|\bobat nyamuk\b/,'rumah'],[/\btiket (pesawat|travel|kapal|wisata|dufan)\b/,'travel'],[/\btiket (kereta|bus|krl|mrt|lrt)\b/,'jalan'],[/\b(tiket|ticket) (bioskop|nonton|film)\b/,'bioskop'],[/\b(tiket|ticket) (konser|masuk)\b/,'hibur'],[/\bpotong (rambut|poni)\b|\bcek (gigi|kesehatan|darah)\b/,'rawat'],[/\b(cuci|servis|service|ganti|tambal) (motor|mobil|oli|ban|helm)\b/,'jalan'],[/\bservis (ac|laptop|hp)\b/,'rumah'],[/\b(sewa|bayar) (kos|kost|kontrakan|rumah|kamar)\b|\bbelanja bulanan\b/,'rumah'],[/\bsewa (buku|toga)\b/,'kuliah'],[/\b(roti|kopi|teh|jus|es) [a-z]+/,'kopi'],[/\b(nasi|mie?|ayam|sate|soto) [a-z]+/,'makan'],[/\bmakan(an)? (kucing|anjing|hewan)\b|\b(pasir|litter) kucing\b/,'belanja'],[/\bpizza hut\b/,'makan'],[/\bjam tangan\b|\btas (laptop|kuliah)\b/,'fashion'],[/\buang (sumbangan|duka|kondangan)\b|\bkondangan\b/,'hadiah']];
+const SANAK='(?:ibu|ibuk|mama|mamah|mamak|emak|umi|bunda|bapak|papa|papah|ayah|abah|ortu|orang ?tua|nenek|kakek|adik|adek|kakak|abang|anak|istri|suami|bini|keluarga|ponakan|keponakan|mertua)';
+const FRASA=[[/\b(cicilan|cicil|angsuran|kredit motor|paylater|spaylater|kpr)\b/,'cicilan'],[new RegExp('\\b(?:kirim|kirimin|ngirim|transfer|tf|trf|kasih|ngasih|jatah|bulanan|uang)\\s+(?:(?:uang|jajan|saku|bulanan|ke|buat|untuk)\\s+)*'+SANAK+'\\b'),'keluarga'],[/\b(ayam|daging|ikan|telur|telor|beras|cabai|cabe|bawang|sayur|sayuran|tahu|tempe|udang|bumbu)\b.*\b(sekilo|setengah kilo|\d* ?(kg|kilo)|seperempat|ikat)\b|\bbelanja (sayur|dapur|pasar|mingguan)\b|\bindomie \d+ (bungkus|dus)\b/,'rumah'],[/\b(go|grab|shopee) ?food\b/,'makan'],[/\b(top ?up|voucher|beli) (game|diamond|steam|ml)\b|\bmobile legends?\b/,'hibur'],[/\btoken listrik\b|\b(bayar|token) (listrik|pln)\b/,'listrik'],[/\bpaket (data|internet|kuota)\b/,'internet'],[/\bair (pdam|galon)\b|\bbayar (air|gas)\b|\bgas (elpiji|lpg|melon)\b|\bobat nyamuk\b/,'rumah'],[/\btiket (masuk )?(pesawat|travel|kapal|wisata|dufan|ancol|pantai|kebun|museum)\b/,'travel'],[/\btiket (kereta|bus|krl|mrt|lrt)\b/,'jalan'],[/\b(tiket|ticket) (bioskop|nonton|film)\b/,'bioskop'],[/\b(tiket|ticket) (konser|masuk)\b/,'hibur'],[/\bpotong (rambut|poni)\b|\bcek (gigi|kesehatan|darah)\b/,'rawat'],[/\b(cuci|servis|service|ganti|tambal) (motor|mobil|oli|ban|helm)\b/,'jalan'],[/\bservis (ac|laptop|hp)\b/,'rumah'],[/\b(sewa|bayar) (kos|kost|kontrakan|rumah|kamar)\b|\bbelanja bulanan\b/,'rumah'],[/\bsewa (buku|toga)\b/,'kuliah'],[/\b(roti|kopi|teh|jus|es) [a-z]+/,'kopi'],[/\b(nasi|mie?|ayam|sate|soto) [a-z]+/,'makan'],[/\bmakan(an)? (kucing|anjing|hewan)\b|\b(pasir|litter) kucing\b/,'belanja'],[/\bpizza hut\b/,'makan'],[/\bjam tangan\b|\btas (laptop|kuliah)\b/,'fashion'],[/\buang (sumbangan|duka|kondangan)\b|\bkondangan\b/,'hadiah']];
 // Pemasukan
-const MASUK={gaji:'gaji gajian salary payroll upah honor honorarium thr bonus tunjangan magang intern lembur',usaha:'usaha bisnis business jualan penjualan dagang dagangan profit laba untung omzet orderan order freelance proyek project komisi endorse endorsement jasa klien client fee ngajar les',hadiah:'hadiah kado gift angpao angpau dikasih pemberian'};
-const IN=/\b(penjualan|omzet|profit|laba|komisi|hasil jualan|hasil usaha|dibayar klien|gaji|gajian|terima|dapat|dapet|bonus|kiriman|dikasih|dikirim|dikirimin|cair|refund|cashback|thr|beasiswa|pemasukan|uang masuk|fee masuk|honor|salary|received|income|allowance)\b/;
+const MASUK={gaji:'gaji gajian salary payroll upah honor honorarium thr bonus tunjangan magang intern lembur shift',usaha:'usaha bisnis business jualan penjualan dagang dagangan profit laba untung omzet orderan order freelance proyek project komisi endorse endorsement jasa klien client fee ngajar les narik ngojek ngojol tip tips pelunasan invoice termin jual laku royalti desain website',hadiah:'hadiah kado gift angpao angpau dikasih pemberian',kiriman:'kiriman kirimin saku uangsaku beasiswa'};
+const IN=/\b(penjualan|omzet|profit|laba|komisi|hasil jualan|hasil usaha|dibayar klien|gaji|gajian|terima|dapat|dapet|bonus|kiriman|dikasih|dikirim|dikirimin|cair|refund|cashback|thr|beasiswa|pemasukan|uang masuk|fee masuk|honor|salary|received|income|allowance|insentif|dividen|reimburse|reimbursement|dibayar|ditransfer|lembur|orderan|narik|ngojek|ngojol|pelunasan|termin|royalti)\b|^\s*(jual|jualin|laku|hasil|shift|tips?|fee|invoice)\b|\bdp (klien|client|project|proyek|desain|design|logo|website|web|jasa|foto|video|konten)\b|\b(uang|jatah) (saku|jajan|bulanan)\b/;
+// kata yang mirip pemasukan tetapi sebenarnya uang keluar
+const BUKANIN=new RegExp('\\b(?:kasih|ngasih|kirim|ngirim|bayar|beli|buat|untuk)\\b(?!\\s*$)|\\b(?:tip|tips) (?:driver|abang|supir|sopir|kurir|gojek|grab|ojol|waiter|mbak|mas)\\b|\\b(?:uang|jatah) (?:saku|jajan|bulanan) (?:buat |untuk |ke )?'+SANAK+'\\b|\\b(?:orderan|hasil) (?:shopee|tokopedia|tokped|tiktok|lazada|gofood|grabfood|shopeefood|lab|tes)\\b|\\bpelunasan (?:kos|kost|kontrakan|motor|mobil|rumah|kpr|cicilan|hp|utang|villa|hotel)\\b|\\bfee (?:admin|transfer|bank)\\b');
+// "mama transfer 2jt" dan "dari mama 400rb" adalah uang masuk; "transfer mama 500rb" uang keluar
+const DARISANAK=new RegExp('^\\s*(?:dari|from)\\s+(?:si\\s+)?([a-z]{2,})\\s*$|^\\s*([a-z]{2,})\\s+(?:transfer|tf|trf|kirim|kirimin|ngirim|ngirimin|kasih|ngasih|nransfer|transferin)(?:\\s+uang)?\\s*$'),KSANAK=new RegExp('^'+SANAK+'$');
+const TRANSUM=/\b(flazz|brizzi|tap ?cash|e-?money|jakcard|jaklingko|kmt|e-?toll|mega ?cash)\b/;
 const SAVE=/\b(nabung|menabung|tabung|sisihkan|sisihin|menyisihkan|save|saving|savings)\b/;
-const MOVE=/\b(pindah|pindahin|pindahkan|top ?up|isi saldo|tarik tunai|setor tunai|transfer|tf|trf)\b/;
+const TOPUP=/\b(top ?up|topap|isi saldo|ngisi|isi|tambah saldo)\b/,TARIK=/\b(tarik|narik|ambil) (tunai|cash|atm|uang)\b/,SETOR=/\bsetor (tunai|cash|uang)\b/,MOVE=/\b(pindah|pindahin|pindahkan|mindahin|top ?up|topap|isi|ngisi|tambah saldo|transfer|tf|trf|(?:tarik|narik|ambil) (?:tunai|cash|atm|uang)|setor (?:tunai|cash|uang))\b/;
 const low=s=>String(s||'').toLowerCase();
 const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 
@@ -77,8 +85,10 @@ function kategori(note,ctx,arah='out',persis){
  if(arah==='out')for(const[re,id]of FRASA)if(re.test(n))return cocok(id);
  for(const k of kata){if(DIAM.has(k))continue;const id=cariKata(k,P,persis);if(id)return cocok(id)}
  return null}
+const LAIN={'e-money':['emoney','e money','etoll','e-toll'],'gopay':['go pay','gopey'],'shopeepay':['shopee pay','spay'],'linkaja':['link aja'],'tapcash':['tap cash'],'spaylater':['shopee paylater','shopee pay later','spay later','spaylatter'],'gopay later':['gopaylater','gopay paylater'],'bank jago':['jago'],'seabank':['sea bank']};
+const lain=(a,ctx)=>{const l=[...(LAIN[low(a.inst)]||[])];if(a.kind==='cc'){const b=low(a.inst).replace(/^kartu kredit\s*/,'');if(b&&/^kartu kredit/.test(low(a.inst)))l.push('cc '+b,'kartu kredit '+b,'credit card '+b,b+' cc');if(ctx.accts.find(x=>x.kind==='cc')===a)l.push('cc','kartu kredit','credit card','paylater')}return l};
 function rekening(s,ctx){
- const l=[];for(const a of ctx.accts){const nm=new Set([low(a.inst),low(a.name)].filter(x=>x&&x.length>1));if(a.kind==='cash')['cash','tunai','kes'].forEach(x=>nm.add(x));
+ const l=[];for(const a of ctx.accts){const nm=new Set([low(a.inst),low(a.name),...lain(a,ctx)].filter(x=>x&&x.length>1));if(a.kind==='cash')['cash','tunai','kes'].forEach(x=>nm.add(x));
   for(const n of nm){const m=s.match(new RegExp('(?:\\b(?:pakai|pake|via|dari|dr|lewat|ke|di|with|using|from|to)\\s+)?(?<![a-z0-9])'+rx(n)+'(?![a-z0-9])'));if(m)l.push({a,i:m.index,t:m[0],ke:/^(ke|to)\s/.test(m[0]),n})}}
  l.sort((x,y)=>x.i-y.i||y.t.length-x.t.length);const seen=new Set();return l.filter(x=>!seen.has(x.a.id)&&!l.some(y=>y!==x&&y.n.length>x.n.length&&y.n.includes(x.n))&&seen.add(x.a.id))}
 
@@ -90,7 +100,7 @@ function talang(s,ctx,r){
  let m=s.match(/\b(?:di(?:bayarin|talangin|talangi|bayari))\s+(?:dulu\s+)?(?:(?:sama|ama|oleh|dari|dan|si|by)\s+)*([a-z]+)?/);
  if(m){const w=m[1];if(w&&nm(w)){const a=m.index+m[0].length-w.length,x=lengkap(w,s.slice(a+w.length));return{tl:'aku',who:x.n,s:s.slice(0,m.index)+' '+s.slice(a+x.p)}}return{tl:'aku',who:'',s:s.replace(/\bdi(?:bayarin|talangin|talangi|bayari)\b/,' ')}}
  m=s.match(/\b(?:bagi (?:dua|2)|patungan(?: berdua)?|split)\s+(?:(?:sama|ama|dengan|with|dan|si)\s+)*([a-z]+)/);
- if(m&&nm(m[1])){const a=m.index+m[0].length-m[1].length,x=lengkap(m[1],s.slice(a+m[1].length));return{tl:'dia',tbm:1,who:x.n,s:s.slice(0,m.index)+' '+s.slice(a+x.p)}}
+ if(m&&nm(m[1])&&(adaKenal(m[1])||!PETA[m[1]])){const a=m.index+m[0].length-m[1].length,x=lengkap(m[1],s.slice(a+m[1].length));return{tl:'dia',tbm:1,who:x.n,s:s.slice(0,m.index)+' '+s.slice(a+x.p)}}
  m=s.match(new RegExp('\\b'+BY+'\\b'));if(!m)return null;
  const dpn=s.slice(0,m.index),blk=s.slice(m.index+m[0].length),kb=blk.match(/^\s+(?:(?:dulu|si|buat|punya|makannya)\s+)*([a-z]+)/),wb=kb&&kb[1],kd=dpn.match(/([a-z]+)\s*$/),wd=kd&&kd[1];
  const selesai=(w,a,x)=>{const t=s.slice(0,m.index).replace(/\b(aku|saya|gue|gw|i)\s*$/,' ')+' ',e=s.slice(a+x.p);const j=jumlah(e);if(j&&/^\s*(?:rp\s*)?$/.test(e.slice(0,j.a)))return{tl:'dia',who:x.n,tb:j.v,s:t+e.slice(j.z)};return{tl:'dia',tbm:2,who:x.n,s:t+e}};
@@ -101,27 +111,55 @@ function talang(s,ctx,r){
  if(wb&&!AKU.test(wb)){const k=blk.trim().split(' ').filter(Boolean),i=k.findIndex((w,i)=>i>0&&adaKenal(w));if(i>0)return{tl:'dia',tbm:2,who:lengkap(k[i],'').n,s:dpn+' '+k.filter((_,j)=>j!==i).join(' ')}}
  return{tl:'dia',tbm:2,who:'',s:dpn.replace(/\b(aku|saya|gue|gw|i)\s*$/,' ')+' '+blk}}
 
+// "bca ke gopay" padahal BCA belum ada di Dompet
+function antar(t,r,ctx){const x=low(t).replace(/\b(dari|dr|ke|saldo|uang|duit|bank|transfer|tf|trf|pindah|pindahin|pindahkan|mindahin|top ?up|topap|isi|ngisi|via|pakai|pake)\b/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();if(!x||!/\b(ke|dari|dr|via|pakai|pake)\b/.test(low(t)+' '+low(r.t)))return null;const n=(ctx.inst||[]).find(i=>low(i)===x||low(i).replace(/^bank /,'')===x||(x==='shopee'&&i==='ShopeePay'));if(!n)return null;const ke=/^\s*ke\b/.test(r.t)||(!/^\s*(dari|dr|via|pakai|pake)\b/.test(r.t)&&/\b(dari|dr|via|pakai|pake)\b/.test(low(t)));return{n,ke}}
 function satu(raw,ctx){
  let s=' '+raw+' ',o={type:'out',acc:null,cat:null,note:'',ago:0};
  s=s.replace(/\b(\d+) hari (yang )?lalu\b/,(_,n)=>{o.ago=Math.min(365,+n);return' '}).replace(/\bkemarin lusa\b/,()=>{o.ago=2;return' '}).replace(/\b(kemarin|kmrn|semalam|semalem|yesterday)\b/,()=>{o.ago=1;return' '}).replace(/\b(tadi|barusan|hari ini)\b/,' ');
+ // cicilan kartu: "cicil 12x", "12x"
+ s=s.replace(/\b(?:di)?(?:cicil(?:an)?|nyicil|tenor)\s+(\d{1,2})\s*(?:x|kali|bulan|bln)\b|\b(\d{1,2})x\b/,(m,a,b)=>{const n=+(a||b);if(n<2||n>36)return m;o.cicil=n;return' '});
+ // biaya admin yang ditulis bersama nominal utama
+ {const m=s.match(/\b(?:biaya(?: admin| transfer| adm)?|admin|adm)\s+(?:rp\s*)?(\d[\d.,]*)\s*(k|rb|ribu)?(?![a-z0-9])/);if(m){const v=nilai(m[1].replace(/[.,]$/,''))*(KALI[m[2]]||1),r=s.replace(m[0],' ');if(v>=100&&v<=1e5&&jumlah(r)){o.fee=v;s=r}}}
  const j=jumlah(s);if(!j)return null;o.amt=Math.min(999999999,j.v);s=s.slice(0,j.a)+' '+s.slice(j.z);
- const r=rekening(s,ctx);
- const pj=s.match(/\b(?:pinjamin|pinjemin|pinjamkan|minjemin|utangin|ngutangin|lent|lend)\s+(?:uang\s+)?(?:ke\s+|to\s+|si\s+)*([a-z]{2,})/)||s.match(/\b(?!aku|saya|gue|gw|bayar|bayarin|punya|i\b)([a-z]{2,})\s+(?:utang|ngutang|hutang|pinjam|pinjem|minjem|minjam|borrowed)\b/),pa=s.match(/\b(?:utang|ngutang|hutang|pinjam|pinjem|minjem|minjam|borrowed|borrow)\s+(?:uang\s+)?(?:ke|sama|dari|dan|from)\s+(?:si\s+)?([a-z]{2,})/);
- const tl=talang(s,ctx,r);
+ const r=rekening(s,ctx),polos=()=>{let t=s;r.forEach(x=>{t=t.replace(x.t,' ')});return t},H=ctx.hutang||{dia:[],aku:[]},siapaH=(d,w)=>w&&H[d].find(n=>low(n)===w||low(n).split(' ')[0]===w);
+ // orang membayar utangnya, atau aku membayar utangku
+ {const t=polos().trim().replace(/\s+/g,' '),a=t.match(/^(?:si )?([a-z]+)(?: [a-z]+)? (?:udah |sudah )?(?:bayar|byr|nyicil|cicil|balikin|kembaliin|lunasin|lunas|transfer|tf|ganti|gantiin)(?: utang(?:nya)?)?$/),b=t.match(/^(?:bayar|byr|balikin|kembaliin|lunasin|nyicil|cicil|transfer|tf|ganti)(?: utang)?(?: ke| sama)?(?: si)? ([a-z]+)(?: [a-z]+)?$/),x=a&&siapaH('dia',a[1]),y=b&&siapaH('aku',b[1]),z=!x&&b&&siapaH('dia',b[1])&&/utang/.test(t)?null:null;
+  if(x||y){o.type='lpay';o.who=x||y;o.dir=x?'dia':'aku';if(r[0])o.acc=r[0].a.id;return o}}
+ const cc=r.find(x=>x.a.kind==='cc'),kartu=r.find(x=>x.a.sekali);
+ // bayar tagihan kartu kredit atau paylater: uangnya pindah, bukan belanja lagi
+ if(/\b(bayar|byr|lunasin|pelunasan|tagihan|pay)\b/.test(s)){const t=polos().replace(/\b(bayar|byr|lunasin|pelunasan|tagihan|pay|bulan|ini|untuk|buat|ke|dari|kartu|kredit)\b/g,' ').trim();
+  if(!t&&cc){const d=r.find(x=>x.a!==cc.a);o.type='move';o.to=cc.a.id;o.acc=d?d.a.id:null;return o}}
+ // kartu transum yang dihitung saat top up
+ if(TOPUP.test(s)&&(kartu||(TRANSUM.test(s)&&!r.some(x=>TRANSUM.test(x.n))))){const n=kartu?kartu.a.name:(s.match(TRANSUM)||[''])[0],d=r.find(x=>x!==kartu);o.note=kapital('top up '+n);o.kartu=kartu?kartu.a.id:'';o.acc=d?d.a.id:null;o.besar=1;o.cat=kategori('transjakarta',{...ctx,tx:[],ingat:{}},'out');return o}
+ const pj=s.match(/\b(?:pinjamin|pinjemin|pinjamkan|minjemin|minjamin|utangin|ngutangin|lent|lend)\s+(?:uang\s+)?(?:ke\s+|to\s+|si\s+)*([a-z]{2,})/)||s.match(/\b(?!aku|saya|gue|gw|bayar|bayarin|punya|i\b)([a-z]{2,})\s+(?:utang|ngutang|hutang|pinjam|pinjem|minjem|minjam|borrowed)\b/),pa=s.match(/\b(?:utang|ngutang|hutang|pinjam|pinjem|minjem|minjam|borrowed|borrow)\s+(?:uang\s+)?(?:ke|sama|dari|dan|from)\s+(?:si\s+)?([a-z]{2,})/);
+ const tl=talang(s,ctx,r),pasang=r.length>1&&r[1].ke&&!polos().replace(MOVE,' ').replace(/\b(dari|dr|ke|saldo|uang|duit)\b/g,' ').trim();
  if(tl){o.tl=tl.tl;o.who=tl.who;o.tbm=tl.tbm;o.tb=tl.tb||0;if(tl.amt)o.amt=tl.amt;s=tl.s}
  else if((pj||pa)&&!/\bbayar utang\b/.test(s)){const m=pa&&!(pj&&pj.index<pa.index&&!/utangin|pinj/.test(pj[0].split(' ')[0]))?pa:pj;o.type='loan';o.dir=m===pa?'aku':'dia';o.who=kapital(m[1]);s=s.replace(m[0],' ').replace(/\b(aku|saya|gue)\b/g,' ')}
  else if(SAVE.test(s)){o.type='save';s=s.replace(SAVE,' ')}
- else if(MOVE.test(s)&&(r.length>1||(r.length===1&&(r[0].ke||/top ?up|isi saldo|tarik|setor/.test(s))))){
-  o.type='move';const ke=r.find(x=>x.ke)||(/tarik tunai/.test(s)?{a:ctx.accts.find(a=>a.kind==='cash')}:/setor tunai/.test(s)?r[0]:r.length>1?r[1]:r[0]);
-  const dr=r.find(x=>x.a!==ke.a);o.to=ke.a&&ke.a.id;o.acc=dr?dr.a.id:/setor tunai/.test(s)?(ctx.accts.find(a=>a.kind==='cash')||{}).id:null;if(o.to===o.acc)o.acc=null;s=''}
- else if(IN.test(s)||/(?<!tiket )\bmasuk\s*$/.test(s)){o.type='in';s=s.replace(/\bmasuk\s*$/,' ')}
- if(o.type!=='move'&&r[0]){o.acc=r[0].a.id;s=s.replace(r[0].t,' ')}
- s=s.replace(/\b(beli|bayar|buat|untuk|for|bought|paid|habis|abis|seharga|sebesar|rp|rupiah|pakai|pake|via)\b/g,' ');
- o.note=kapital(pangkas(s)).slice(0,60);if(o.type==='out'||o.type==='in')o.cat=kategori(o.note,ctx,o.type);return o}
+ else if(TARIK.test(s)||SETOR.test(s)){const st=SETOR.test(s),k=(ctx.accts.find(a=>a.kind==='cash')||{}).id,d=r.find(x=>x.a.kind!=='cash');o.type='move';o.acc=st?k:d?d.a.id:null;o.to=st?(d?d.a.id:ctx.bank||null):k;s=''}
+ else if(r.length===1&&antar(polos(),r[0],ctx)){const x=antar(polos(),r[0],ctx);o.type='move';o[x.ke?'to':'acc']=r[0].a.id;o.butuh='akun:'+x.n;s=''}
+ else if(pasang||(MOVE.test(s)&&(r.length>1||(r.length===1&&(r[0].ke||TOPUP.test(s)))))){
+  o.type='move';const asal=x=>/^(dari|dr|pakai|pake|via|lewat|from|using|with)\s/.test(x.t),ke=r.find(x=>x.ke)||(r.length>1&&TOPUP.test(s)?r.find(x=>!asal(x)):null)||(r.length>1?r[1]:r[0]);
+  const dr=r.find(x=>x.a!==ke.a);o.to=ke.a.id;o.acc=dr?dr.a.id:null;s=''}
+ else{const t=polos(),m=t.match(DARISANAK),w=m&&(m[1]||m[2]),n=low(t).replace(/\s+/g,' ').trim(),g=ctx.ingat||{},kt=n.split(/[^a-z0-9]+/).filter(x=>x.length>2),dulu=(ctx.tx||[]).slice().reverse().find(x=>(x.type==='in'||x.type==='out')&&!x.adj&&!x.bill&&x.note&&low(x.note)===n);
+  const orang=w&&(KSANAK.test(w)||(ctx.orang||[]).some(x=>low(x)===w||low(x).split(' ')[0]===w)),bl=kt.some(x=>(g.in||{})[x]&&!(g.out||{})[x]&&!PETA[x]);
+  if(dulu)o.type=dulu.type;else if(orang){o.type='in';o.sanak=1}else if(!BUKANIN.test(t)&&(IN.test(t)||/(?<!tiket )\bmasuk\s*$/.test(t)||bl))o.type='in';else if(IN.test(t)&&/\b(dibayar|cair|cashback|refund|gaji|gajian)\b/.test(t)&&!/^\s*(bayar|kasih|beli|kirim)\b/.test(t))o.type='in';
+  if(o.type==='in')s=s.replace(/\bmasuk\s*$/,' ')}
+ if(o.type!=='move'&&r[0]){o.acc=(o.type==='out'&&cc||r[0]).a.id;s=s.replace((o.type==='out'&&cc||r[0]).t,' ')}
+ if(o.type==='out'&&!cc&&/\b(kartu kredit|credit card|cc|paylater)\b/.test(s)&&!/\bbayar\b.*\b(kartu kredit|cc|paylater)\b/.test(s))o.butuh='cc';
+ s=s.replace(/\b(beli|bayar|buat|untuk|for|bought|paid|habis|abis|seharga|sebesar|rp|rupiah|pakai|pake|via)\b/g,' ');if(o.butuh)s=s.replace(/\b(kartu kredit|credit card|cc)\b/,' ');
+ o.note=kapital(pangkas(s)).slice(0,60);if(o.type==='out'||o.type==='in')o.cat=kategori(o.note,ctx,o.type)||(o.sanak&&ctx.icats.some(c=>c.id==='kiriman')?'kiriman':null);return o}
+
+// "kopi 1 5rb gorengan 3 6rb": beberapa barang dalam satu kalimat
+function pecah(x){
+ if(/\b(bagi|patungan|split|(?:di)?(?:bayarin|talangin)|utang|pinjam|pinjem|pinjemin|minjem|transfer|tf|pindah|top ?up|topup|isi|admin|biaya|diskon|dp|sisa|kembali|kembalian|total|jadi|cashback|promo|cicil)\b/.test(x))return[x];
+ const l=[...x.matchAll(/(?:rp\.?\s*)?\d+(?:[.,]\d+)*\s*(?:ribu|rbu|rb|juta|jt|k)(?![a-z0-9])/g)];if(l.length<2)return[x];const o=[];let a=0;
+ for(const m of l){const t=x.slice(a,m.index);if(!/[a-z]{2,}/.test(t))return[x];o.push(t.replace(/\s+\d{1,2}\s*$/,' ')+m[0]);a=m.index+m[0].length}
+ if(/[a-z]{2,}/.test(x.slice(a)))o[o.length-1]+=x.slice(a);return o.map(t=>t.trim())}
 
 function parseText(str,ctx){
- let s=angka(low(str).replace(/\u00a0/g,' ').replace(/\bpaid for\b/g,'bayarin').replace(/\bpaid by\b/g,'dibayarin').replace(/\b(dibayarin|ditalangin|ditalangi|dibayari|bagi (?:dua|2)|patungan(?: berdua)?|split)\s+(?:dulu\s+)?(?:sama|ama|dan|dengan|oleh|with)\s+/g,'$1 '));
- const p=s.split(/\s*(?:[;\n+]|,(?!\d)|\.(?=\s)|\bterus\b|\blalu\b|\bdan\b|\bsama\b|\band\b)\s*/).map(x=>x.trim()).filter(Boolean),out=[];let sisa=[];
+ let s=angka(low(str).replace(/!+\s*$/,'').replace(/\u00a0/g,' ').replace(/\bpaid for\b/g,'bayarin').replace(/\bpaid by\b/g,'dibayarin').replace(/\b(dibayarin|ditalangin|ditalangi|dibayari|bagi (?:dua|2)|patungan(?: berdua)?|split)\s+(?:dulu\s+)?(?:sama|ama|dan|dengan|oleh|with)\s+/g,'$1 '));
+ const p=s.split(/\s*(?:[;\n+]|,(?!\d)|\.(?=\s)|\bterus\b|\blalu\b|\bdan\b|\bsama\b|\band\b)\s*/).map(x=>x.trim()).filter(Boolean).flatMap(pecah),out=[];let sisa=[];
  for(const x of p){if(!jumlah(x)){sisa.push(x);continue}const o=satu([...sisa,x].join(' dan '),ctx);sisa=[];if(o)out.push(o)}
  return out}
 
