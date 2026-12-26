@@ -1,5 +1,5 @@
 // Menyimpan aplikasi di HP supaya bisa dibuka tanpa internet.
-const VERSI = 'nabungaca-v51';
+const VERSI = 'nabungaca-v52';
 const OCR = 'aca-ocr-v1';
 const FILE = ['./', 'isi.bin', 'manifest.webmanifest', 'font/figtree.woff2', 'font/figtree-r.ttf', 'font/figtree-b.ttf', 'LISENSI.txt', 'lib/fflate.js', 'logo-180.png', 'logo-192.png', 'logo-512.png'];
 
