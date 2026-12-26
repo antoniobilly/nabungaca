@@ -4,7 +4,8 @@ const d=document.getElementById('buka'),antre=[];let usai=false,bisu=false;
 self.Buka={lalu:f=>usai?f():antre.push(f)};if(!d)return usai=true;
 // dibuka lewat Bagikan dari aplikasi bank: langsung ke formulirnya
 try{if(self.NabungHP?.adaBagi?.()){d.remove();return usai=true}}catch(e){}
-try{localStorage.removeItem('nabungaca-buka');const o=JSON.parse(localStorage.getItem('nabungaca1'))||{},l=o.look;bisu=o.bunyi==='mati';if(l)document.documentElement.dataset.look=l}catch(e){}
+try{localStorage.removeItem('nabungaca-buka');const o=JSON.parse(localStorage.getItem('nabungaca1'))||{},l=o.look;bisu=o.bunyi==='mati';if(o.lang==='en')d.querySelector('.bk-p').dataset.en=1;if(l)document.documentElement.dataset.look=l}catch(e){}
+{const p=d.querySelector('.bk-p');p.textContent=p.dataset.en?'Your entries stay on this phone only':'Catatanmu hanya disimpan di HP ini'}
 const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches,c=d.querySelector('canvas'),x=c.getContext('2d'),k=document.createElement('canvas'),q=k.getContext('2d'),tempat=d.querySelector('.bk-t');
 const jepit=v=>v<0?0:v>1?1:v,hal=v=>(v=jepit(v),v*v*(3-2*v)),sin2=v=>(1-Math.cos(Math.PI*jepit(v)))/2,antara=(t,a,b)=>jepit((t-a)/(b-a)),campur=(a,b,p)=>a+(b-a)*p;
 // ---------- jalur: liukan dari bawah, lalu huruf N ----------
