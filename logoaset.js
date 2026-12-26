@@ -17,7 +17,7 @@ async function isi(kabari){const g=await caches.open(GUDANG),semua=Object.keys(S
  if(Object.keys(peta).length)kabari();
  // jam dicatat setelah satu putaran selesai. Kalau aplikasinya ditutup di tengah jalan, sisanya dilanjutkan waktu dibuka lagi
  const kurang=semua.filter(n=>!peta[n]),tanda=JAM+'-'+semua.length;let t=0;try{t=Number(localStorage.getItem(tanda))||0}catch{}
- const lama=Date.now()-t;if(!navigator.onLine||lama<(kurang.length?6*36e5:5184e6))return;
+ const lama=Date.now()-t;if(!navigator.onLine||lama<(kurang.length?18e5:5184e6))return;
  // ikon bawaan layanan (bola dunia) dikenali dulu supaya tidak dikira logo. Yang sumbernya cepat didahulukan
  const palsu={},cek=(k,d)=>palsu[k==='v'?k:d[0]]??=ambil(ALAMAT[k]((k==='v'?'':d[0]+'-')+'tidak-ada-situs-ini.co.id')).then(b=>b&&sidik(b)),satu=async(k,d)=>{const b=await ambil(ALAMAT[k](d));if(!b)return null;const x=await cek(k,d);return(k==='h'&&!x)||(x&&await sidik(b)===x)?null:b},antre=(kurang.length?kurang:semua).sort((a,b)=>(SITUS[a][1]==='v')-(SITUS[b][1]==='v'));let baru=0,dapat=0;const ulang=[];
  const kerja=async()=>{for(let n;n=antre.shift();){const[d,p]=SITUS[n];const b=await satu(p,d)||await satu(p==='h'?'v':'h',d);if(!b){ulang.push(n);continue}try{await g.put(kunci(n),new Response(b,{headers:{'content-type':b.type}}))}catch{}peta[n]=URL.createObjectURL(b);dapat++;if(++baru%6===1)kabari()}};
