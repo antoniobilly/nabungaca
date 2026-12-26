@@ -1,8 +1,8 @@
 // Layar pembuka: partikel berkumpul jadi ular, ular meliuk jadi huruf N, isinya naik pelan, lalu layarnya bergeser ke atas.
 (function(){
-const d=document.getElementById('buka'),antre=[];let usai=false;
+const d=document.getElementById('buka'),antre=[];let usai=false,bisu=false;
 self.Buka={lalu:f=>usai?f():antre.push(f)};if(!d)return usai=true;
-try{localStorage.removeItem('nabungaca-buka');const l=(JSON.parse(localStorage.getItem('nabungaca1'))||{}).look;if(l)document.documentElement.dataset.look=l}catch(e){}
+try{localStorage.removeItem('nabungaca-buka');const o=JSON.parse(localStorage.getItem('nabungaca1'))||{},l=o.look;bisu=o.bunyi==='mati';if(l)document.documentElement.dataset.look=l}catch(e){}
 const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches,c=d.querySelector('canvas'),x=c.getContext('2d'),k=document.createElement('canvas'),q=k.getContext('2d'),tempat=d.querySelector('.bk-t');
 const jepit=v=>v<0?0:v>1?1:v,hal=v=>(v=jepit(v),v*v*(3-2*v)),sin2=v=>(1-Math.cos(Math.PI*jepit(v)))/2,antara=(t,a,b)=>jepit((t-a)/(b-a)),campur=(a,b,p)=>a+(b-a)*p;
 // ---------- jalur: liukan dari bawah, lalu huruf N ----------
@@ -18,7 +18,7 @@ const RUAS=72,B=[];for(let i=0;i<RUAS+46;i++){const debu=i>=RUAS,a=i*2.39996+aca
 const W1=[111,155,255],W2=[59,91,236],W3=[124,86,238],KRE=[255,248,232],warna=(u,p)=>{const m=u<.5?W1.map((v,i)=>campur(v,W2[i],u*2)):W2.map((v,i)=>campur(v,W3[i],u*2-1));return`rgb(${m.map((v,i)=>campur(v,KRE[i],p)|0)})`};
 let L=0,T=0,S=0,cx=0,cy=0,dp=1;
 const ukur=()=>{const r=tempat.getBoundingClientRect(),o=d.getBoundingClientRect();dp=Math.min(2.5,devicePixelRatio||1);L=d.clientWidth;T=d.clientHeight;S=r.width;cx=r.left-o.left+S/2;cy=r.top-o.top+S/2;c.width=L*dp;c.height=T*dp;k.width=k.height=Math.ceil(S*dp)};
-function gambar(t){
+function gambar(t){if(!S)return;
  const f=S/512,X=v=>cx+(v-256)*f,Y=v=>cy+(v-256)*f;x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,L,T);
  // kotak biru tumbuh di belakang huruf
  const kt=antara(t,2.25,2.85);if(kt>0){const p=1-Math.pow(1-kt,3),z=S*campur(.74,1,p),g=x.createRadialGradient(cx-S*.22,cy-S*.34,0,cx-S*.22,cy-S*.34,S*1.1);g.addColorStop(0,'#6f9bff');g.addColorStop(.42,'#3b5bec');g.addColorStop(1,'#5a22b8');x.globalAlpha=hal(kt*1.6);x.fillStyle=g;x.beginPath();x.roundRect?x.roundRect(cx-z/2,cy-z/2,z,z,z*.293):x.rect(cx-z/2,cy-z/2,z,z);x.fill();x.globalAlpha=1}
@@ -35,13 +35,18 @@ function gambar(t){
   const ik=antara(t,2.95,4.55),nk=ik*.55+sin2(ik)*.45,tg=campur(424,236,nk),am=campur(5,13,nk),fa=t*1.7;if(nk>0){g=q.createLinearGradient(0,200,0,410);g.addColorStop(0,'#ffd24d');g.addColorStop(1,'#f39a0c');q.globalCompositeOperation='source-atop';q.fillStyle=g;q.beginPath();q.moveTo(60,520);for(let v=60;v<=460;v+=10)q.lineTo(v,tg+Math.sin(v/57.3-fa)*am+(v-256)*.035*Math.sin(t*1.5));q.lineTo(460,520);q.fill()}
   x.globalAlpha=hal(padat);x.drawImage(k,cx-S/2,cy-S/2,S,S);x.globalAlpha=1}
 }
+// ---------- bunyi: ikut jam animasi; kalau browser belum mengizinkan, diam saja ----------
+let ac=null,bu=null,sisa=[];if(!bisu&&!tenang&&self.Bunyi)try{const S=navigator.audioSession;if(S)S.type='ambient';ac=new(self.AudioContext||self.webkitAudioContext)();ac.resume?.().catch(()=>{});bu=Bunyi(ac);sisa=bu.tahap.slice()}catch(e){ac=null}
+const bunyikan=t=>{while(sisa.length&&t>=sisa[0][0]){if(ac.state!=='running'){if(t-sisa[0][0]<.4)return;sisa.shift();continue}sisa.shift()[1](ac.currentTime+.01)}};
+const tutupBunyi=()=>{if(ac){const a=ac;ac=null;setTimeout(()=>a.close().catch(()=>{}),3000)}};
+const lewati=()=>{if(usai)return;pergi();if(!ac)return tutupBunyi();sisa=[];const a=ac,n=bu,f=()=>a.resume().then(()=>n.lewati()).catch(()=>{});if(a.state==='running')n.lewati();else for(const e of['pointerup','touchend'])addEventListener(e,()=>{if(bu){f();bu=null}},{once:true});tutupBunyi()};
 const TAMAT=4.65;let t=0,lalu=0,raf=0,kata=false;
 const pergi=()=>{if(usai)return;usai=true;tampak();d.style.pointerEvents='none';const h=()=>{cancelAnimationFrame(raf);d.remove()};if(tenang)h();else{d.animate([{transform:'none'},{transform:'translateY(-104%)'}],{duration:560,easing:'cubic-bezier(.65,0,.2,1)',fill:'forwards'}).onfinish=h;setTimeout(h,900)}setTimeout(()=>antre.splice(0).forEach(f=>f()),tenang?0:480)};
 // halaman di belakang baru digambar menjelang selesai, supaya animasinya ringan di HP lama
 const R=document.documentElement,tampak=()=>R.classList.remove('bk');if(!tenang)R.classList.add('bk');
 const tulis=()=>{if(!kata){kata=true;d.classList.add('kata')}};
-const jalan=w=>{t+=Math.min(.05,lalu?(w-lalu)/1000:0);lalu=w;gambar(t);if(t>3.65)tulis();if(t>4.2)tampak();if(t>TAMAT)pergi();raf=requestAnimationFrame(jalan)};
-ukur();addEventListener('resize',ukur);d.addEventListener('pointerdown',pergi);
+const jalan=w=>{t+=Math.min(.05,lalu?(w-lalu)/1000:0);lalu=w;gambar(t);if(ac)bunyikan(t);if(t>3.65)tulis();if(t>4.2)tampak();if(t>TAMAT&&!usai){pergi();tutupBunyi()}raf=requestAnimationFrame(jalan)};
+ukur();addEventListener('resize',ukur);d.addEventListener('pointerdown',lewati);
 self.Buka.ke=s=>{cancelAnimationFrame(raf);t=s;ukur();gambar(s)};
-if(tenang){d.classList.add('kata');gambar(9);setTimeout(pergi,500)}else{raf=requestAnimationFrame(jalan);setTimeout(pergi,9000)}
+if(tenang){d.classList.add('kata');gambar(9);setTimeout(pergi,500)}else{raf=requestAnimationFrame(jalan);setTimeout(()=>{pergi();tutupBunyi()},9000)}
 })();
