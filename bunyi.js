@@ -25,6 +25,6 @@ return{
   [3.65,w=>{nada(587.3,w,.1,.6,-.2);nada(740,w+.13,.1,.6);nada(880,w+.26,.11,.7,.2)}],
   [4.12,w=>{nada(1174.7,w,.15,1.3,.1);nada(1480,w+.015,.05,1.1,-.1);nada(587.3,w,.06,1.1)}],
   // layar bergeser
-  [4.65,w=>desir(w,.5,.17,u=>1300-950*u,.9)]],
+  [5.05,w=>desir(w,1.4,.15,u=>1050-760*u,.9)]],
  // dilewati: yang sedang bunyi diredam, ditutup dengan dua nada
  lewati(){const w=c.currentTime;A.gain.setValueAtTime(1,w);A.gain.linearRampToValueAtTime(0,w+.12);nada(880,w+.03,.1,.5,0,Z);nada(1174.7,w+.14,.13,1.1,0,Z)}}};
