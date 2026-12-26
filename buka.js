@@ -42,13 +42,14 @@ let ac=null,bu=null,sisa=[];if(!bisu&&!tenang&&self.Bunyi)try{const S=navigator.
 const bunyikan=t=>{while(sisa.length&&t>=sisa[0][0]){if(ac.state!=='running'){if(t-sisa[0][0]<.4)return;sisa.shift();continue}sisa.shift()[1](ac.currentTime+.01)}};
 const tutupBunyi=()=>{if(ac){const a=ac;ac=null;setTimeout(()=>a.close().catch(()=>{}),3000)}};
 const lewati=()=>{if(usai)return;pergi(true);if(!ac)return tutupBunyi();sisa=[];const a=ac,n=bu,f=()=>a.resume().then(()=>n.lewati()).catch(()=>{});if(a.state==='running')n.lewati();else for(const e of['pointerup','touchend'])addEventListener(e,()=>{if(bu){f();bu=null}},{once:true});tutupBunyi()};
-const TAMAT=5.7;let t=0,lalu=0,raf=0,kata=false;
+const kini=new Date().toDateString();let pendek=false;try{pendek=localStorage.getItem('nabungaca-pembuka')===kini;localStorage.setItem('nabungaca-pembuka',kini)}catch(e){}
+const TAMAT=pendek?5:5.7;let t=pendek?4:0,lalu=0,raf=0,kata=false;
 const pergi=cepat=>{const lama=cepat===true?620:1450;if(usai)return;usai=true;tampak();d.style.pointerEvents='none';const h=()=>{cancelAnimationFrame(raf);d.remove()};if(tenang)h();else{d.animate([{transform:'none'},{transform:'translateY(calc(-100% - 150px))'}],{duration:lama,easing:'cubic-bezier(.45,0,.35,1)',fill:'forwards'}).onfinish=h;setTimeout(h,lama+400)}setTimeout(()=>antre.splice(0).forEach(f=>f()),tenang?0:lama+(cepat===true?0:350))};
 // halaman di belakang baru digambar menjelang selesai, supaya animasinya ringan di HP lama
 const R=document.documentElement,tampak=()=>R.classList.remove('bk');if(!tenang)R.classList.add('bk');
 const tulis=()=>{if(!kata){kata=true;d.classList.add('kata')}};
-const jalan=w=>{t+=Math.min(.05,lalu?(w-lalu)/1000:0);lalu=w;gambar(t);if(ac)bunyikan(t);if(t>3.15)tulis();if(t>5.35)tampak();if(t>TAMAT&&!usai){pergi();tutupBunyi()}raf=requestAnimationFrame(jalan)};
-ukur();addEventListener('resize',ukur);d.addEventListener('pointerdown',lewati);
+const jalan=w=>{t+=Math.min(.05,lalu?(w-lalu)/1000:0);lalu=w;gambar(t);if(ac)bunyikan(t);if(t>3.15)tulis();if(t>5.35)tampak();if(t>TAMAT&&!usai){pergi(pendek);tutupBunyi()}raf=requestAnimationFrame(jalan)};
+if(pendek){sisa=sisa.filter(x=>x[0]>=t);d.classList.add('kata','diam');kata=true}ukur();addEventListener('resize',ukur);d.addEventListener('pointerdown',lewati);
 self.Buka.ke=s=>{cancelAnimationFrame(raf);t=s;ukur();gambar(s)};
 if(tenang){d.classList.add('kata','diam');gambar(9);setTimeout(()=>pergi(),500)}else{raf=requestAnimationFrame(jalan);setTimeout(()=>{pergi();tutupBunyi()},9600)}
 })();
