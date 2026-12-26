@@ -22,9 +22,10 @@ return{
   // air naik: gelembung, nadanya ikut naik
   [2.95,w=>{desir(w,1.55,.19,u=>330+760*u,3.2);for(let i=0;i<19;i++){const u=(i+acak()*.8)/19,x=w+.05+u*1.38,f=(270+520*u)*(.85+acak()*.4),o=c.createOscillator(),g=c.createGain(),p=geser(acak()*.7-.35),l=.05+acak()*.05;o.frequency.setValueAtTime(f,x);o.frequency.exponentialRampToValueAtTime(f*1.75,x+l);g.gain.setValueAtTime(0,x);g.gain.linearRampToValueAtTime(.1+acak()*.08,x+.008);g.gain.exponentialRampToValueAtTime(1e-4,x+l+.03);o.connect(g);g.connect(p);p.connect(A);p.connect(kirim);o.start(x);o.stop(x+l+.05)}}],
   // tulisan Nabung!, lalu tanda serunya
-  [3.65,w=>{nada(587.3,w,.1,.6,-.2);nada(740,w+.13,.1,.6);nada(880,w+.26,.11,.7,.2)}],
-  [4.12,w=>{nada(1174.7,w,.15,1.3,.1);nada(1480,w+.015,.05,1.1,-.1);nada(587.3,w,.06,1.1)}],
+  [3.15,w=>desir(w,1.25,.12,u=>700+520*u+160*Math.sin(u*9),1.8,u=>.3*Math.sin(u*6))],
+  [4.1,w=>{nada(587.3,w,.1,.6,-.2);nada(740,w+.13,.1,.6);nada(880,w+.26,.11,.7,.2)}],
+  [4.72,w=>{nada(1174.7,w,.15,1.3,.1);nada(1480,w+.015,.05,1.1,-.1);nada(587.3,w,.06,1.1)}],
   // layar bergeser
-  [5.05,w=>desir(w,1.4,.15,u=>1050-760*u,.9)]],
+  [5.7,w=>desir(w,1.4,.15,u=>1050-760*u,.9)]],
  // dilewati: yang sedang bunyi diredam, ditutup dengan dua nada
  lewati(){const w=c.currentTime;A.gain.setValueAtTime(1,w);A.gain.linearRampToValueAtTime(0,w+.12);nada(880,w+.03,.1,.5,0,Z);nada(1174.7,w+.14,.13,1.1,0,Z)}}};
