@@ -198,6 +198,11 @@ button,label.file{transition:transform .6s var(--gel),opacity .2s,background-col
 .mrk{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:800;letter-spacing:-.035em;cursor:pointer}.lgm{flex:none;border-radius:9px;overflow:visible;transform-origin:50% 100%;filter:drop-shadow(0 3px 7px #3b5bec59)}
 .om{animation:om 5.2s linear infinite}.oy{transform-origin:260px 236px;animation:oy 3s ease-in-out infinite alternate}@keyframes om{to{transform:translateX(360px)}}@keyframes oy{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box}
+/* ---------- tutorial ---------- */
+.tur{position:fixed;inset:0;z-index:30;overflow:hidden;animation:turmsk .35s ease-out}.tur.pergi{opacity:0;pointer-events:none;transition:opacity .3s}@keyframes turmsk{from{opacity:0}}html.turan{overflow:hidden}
+.tur-l{position:absolute;box-shadow:0 0 0 200vmax #10143ab8;transition:left .55s var(--lembut),top .55s var(--lembut),width .55s var(--lembut),height .55s var(--lembut),border-radius .55s var(--lembut)}
+.tur-k{position:absolute;width:min(320px,calc(100vw - 28px));box-sizing:border-box;padding:18px 18px 14px;border-radius:26px;background:var(--bg);color:var(--ink);box-shadow:0 18px 44px #0b0f3055;transition:left .55s var(--lembut),top .55s var(--lembut)}.tur-k>b{display:block;font-size:18px;letter-spacing:-.02em;line-height:1.25}.tur-k p{margin:6px 0 14px;font-size:15.5px;line-height:1.45;color:var(--mut)}.tur-k .btn{min-height:44px;padding:0 20px;margin:0}.tur-k .txt{min-height:44px;padding:0 10px}.tur-k.ganti>b,.tur-k.ganti p{animation:turisi .45s var(--lembut)}@keyframes turisi{from{opacity:0;transform:translateY(8px)}}
+.tur-t{display:flex;gap:5px}.tur-t i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:width .3s}.tur-t i.on{width:18px;background:var(--acc)}
 #buka{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
 .bk #app,.bk nav{visibility:hidden}#buka::after{content:'';position:absolute;left:0;right:0;top:100%;height:150px;background:linear-gradient(var(--bg),transparent)}#buka canvas{position:absolute;inset:0;width:100%;height:100%}.bk-t{width:clamp(116px,36vw,150px);aspect-ratio:1;flex:none}
 #buka .bk-h{position:relative;gap:0;font-size:clamp(36px,11.5vw,46px);line-height:1.2;cursor:default}.bk-h b{font-weight:800;opacity:0}.kata .bk-h b{opacity:1;animation:hrf .55s calc(var(--i)*35ms) cubic-bezier(.2,.8,.3,1) backwards}
@@ -293,6 +298,7 @@ document.write(`<main class="meja${gelap?' gelap':''}"><div><h1>Nabung<i>!</i></
 <script src="laporan.js"></script>
 <script src="logoaset.js"></script>
 <script src="invest.js"></script>
+<script src="tur.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

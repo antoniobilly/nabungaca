@@ -10,7 +10,7 @@ DTSTART:20261226T043000
 DURATION:PT5M
 RRULE:FREQ=DAILY
 SUMMARY:Hari ini jajan apa aja?
-DESCRIPTION:Buka Nabung! di layar utama\, lalu catat yang keluar hari ini.
+DESCRIPTION:Buka Nabung! di layar utama\, terus catet yang keluar hari ini.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
