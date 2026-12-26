@@ -98,7 +98,7 @@ function rekening(s,ctx){
 // siapa menalangi siapa: "bayarin billy makan 50k", "billy bayarin makan 50k", "makan 50k dibayarin billy"
 const BY='(?:bayarin|talangin|nalangin|talangi|nalangi)',AKU=/^(aku|saya|gue|gw|i|me|my|punyaku|dulu|dong|ya)$/;
 function talang(s,ctx,r){
- const kenal=(ctx.orang||[]).map(low),adaKenal=w=>kenal.some(n=>n===w||n.split(' ')[0]===w),nm=w=>!!w&&w.length>1&&!/\d/.test(w)&&!AKU.test(w)&&!r.some(x=>x.n.split(' ').includes(w))&&(adaKenal(w)||(!DIAM.has(w)&&!kategori(w,ctx,'out',true)));
+ const kenal=(ctx.orang||[]).map(low),adaKenal=w=>kenal.some(n=>n===w||n.split(' ')[0]===w),nm=w=>!!w&&w.length>1&&!/\d/.test(w)&&!AKU.test(w)&&!r.some(x=>x.n.split(' ').includes(w))&&(adaKenal(w)||new RegExp('^'+SANAK+'$').test(w)||(!DIAM.has(w)&&!kategori(w,ctx,'out',true)));
  const lengkap=(w,ekor)=>{const n=(ctx.orang||[]).find(x=>low(x)===w||(low(x).split(' ')[0]===w&&low(ekor).startsWith(low(x).slice(w.length))));return n?{n,p:n.length}:{n:kapital(w),p:w.length}};
  let m=s.match(/\b(?:di(?:bayarin|talangin|talangi|bayari))\s+(?:dulu\s+)?(?:(?:sama|ama|oleh|dari|dan|si|by)\s+)*([a-z]+)?/);
  if(m){const w=m[1];if(w&&nm(w)){const a=m.index+m[0].length-w.length,x=lengkap(w,s.slice(a+w.length));return{tl:'aku',who:x.n,s:s.slice(0,m.index)+' '+s.slice(a+x.p)}}return{tl:'aku',who:'',s:s.replace(/\bdi(?:bayarin|talangin|talangi|bayari)\b/,' ')}}
@@ -128,6 +128,8 @@ function satu(raw,ctx){
  // orang membayar utangnya, atau aku membayar utangku
  {const t=polos().trim().replace(/\s+/g,' '),a=t.match(/^(?:si )?([a-z]+)(?: [a-z]+)? (?:udah |sudah )?(?:bayar|byr|nyicil|cicil|balikin|kembaliin|lunasin|lunas|transfer|tf|ganti|gantiin)(?: utang(?:nya)?)?$/),b=t.match(/^(?:bayar|byr|balikin|kembaliin|lunasin|nyicil|cicil|transfer|tf|ganti)(?: utang)?(?: ke| sama)?(?: si)? ([a-z]+)(?: [a-z]+)?$/),x=a&&siapaH('dia',a[1]),y=b&&siapaH('aku',b[1]),z=!x&&b&&siapaH('dia',b[1])&&/utang/.test(t)?null:null;
   if(x||y){o.type='lpay';o.who=x||y;o.dir=x?'dia':'aku';if(r[0])o.acc=r[0].a.id;return o}}
+ // aku utang ke Andi lalu "beliin andi makan 30rb": itu bayar utang, bukan hadiah
+ s=s.replace(/\b(?:beliin|jajanin)\s+(?:si\s+)?([a-z]+)/,(m,w)=>siapaH('aku',w)?'bayarin '+w:m).replace(/^\s*(?:si\s+)?([a-z]+)\s+(?:beliin|jajanin)\b/,(m,w)=>(ctx.orang||[]).some(n=>low(n).split(' ')[0]===w)?w+' bayarin':m);
  // "isi pertalite 30rb pake ovo" itu beli bensin, bukan isi saldo
  s=s.replace(/\b(?:ngisi|isi)\s+(?:ulang\s+)?(?=(?:bensin|bbm|pertalite|pertamax|solar|dexlite|galon|gas|angin|token|pulsa|kuota|paket|tinta|toner|oli|freon)\b)/,'beli ');
  const cc=r.find(x=>x.a.kind==='cc'),kartu=r.find(x=>x.a.sekali);
@@ -164,7 +166,7 @@ function pecah(x){
  if(/[a-z]{2,}/.test(x.slice(a)))o[o.length-1]+=x.slice(a);return o.map(t=>t.trim())}
 
 function parseText(str,ctx){
- let s=angka(low(str).replace(/!+\s*$/,'').replace(/\u00a0/g,' ').replace(/\bpaid for\b/g,'bayarin').replace(/\bpaid by\b/g,'dibayarin').replace(/\b(dibayarin|ditalangin|ditalangi|dibayari|bagi (?:dua|2)|patungan(?: berdua)?|split)\s+(?:dulu\s+)?(?:sama|ama|dan|dengan|oleh|with)\s+/g,'$1 '));
+ let s=angka(low(str).replace(/!+\s*$/,'').replace(/\u00a0/g,' ').replace(/\bpaid for\b/g,'bayarin').replace(/\bpaid by\b/g,'dibayarin').replace(/\b(?:(?:aku|saya|gue|gw)\s+)?(?:dibeliin|dibelikan|dijajanin)\b/g,'dibayarin').replace(/\bnitip\s+(?!uang\b|duit\b)([a-z]+)\s+(?:beliin|beli)\b/g,'dibayarin $1').replace(/\b(dibayarin|bayarin)\s+(?:(?:sama|ama|oleh)\s+)?(?:temen|teman|tmn|tmen)(?:ku|\s+(?:saya|aku|gue|gw))?(?=\s|$)/g,'$1').replace(/\s*,?\s*\b(?:(?:buat|biar|sekalian|itung2|itung-itung)\s+)?(?:di)?(?:potong|motong|kurangin|ngurangin)\s+(?:p?i?utang|hutang)(?:nya|ku)?\b/g,' ').replace(/\b(?:(?:aku|saya|gue|gw)\s+)?nitip\s+(?:(?:ke|sama|ama)\s+)(?!(?:uang|duit)\b)([a-z]+)\s+(?:beliin\s+|beli\s+)?/g,'dibayarin $1 ').replace(/\b(?:(?:aku|saya|gue|gw)\s+)?nitip\s+(?!uang\b|duit\b|salam\b)(?:beliin\s+|beli\s+)?([a-z0-9 .,]+?)\s+(?:ke|sama|ama)\s+([a-z]+)\b/g,'$1 dibayarin $2').replace(/(^|[,;\n+]\s*)(?!aku\b|saya\b|gue\b|gw\b)([a-z]{2,})\s+nitip\s+(?!uang\b|duit\b|salam\b)(?:(?:di)?beliin\s+|beli\s+)?/g,'$1bayarin $2 ').replace(/\b(dibayarin|ditalangin|ditalangi|dibayari|bagi (?:dua|2)|patungan(?: berdua)?|split)\s+(?:dulu\s+)?(?:sama|ama|dan|dengan|oleh|with)\s+/g,'$1 '));
  const p=s.split(/\s*(?:[;\n+]|,(?!\d)|\.(?=\s)|\bterus\b|\blalu\b|\bdan\b|\bsama\b|\band\b)\s*/).map(x=>x.trim()).filter(Boolean).flatMap(pecah),out=[];let sisa=[];
  for(const x of p){if(!jumlah(x)){sisa.push(x);continue}const o=satu([...sisa,x].join(' dan '),ctx);sisa=[];if(o)out.push(o)}
  return out}
