@@ -193,9 +193,10 @@ function parseReceipt(text,ctx){
  if((m=T.match(/\b(\d{1,2})[\s\-\/.]*(jan|feb|mar|apr|mei|may|jun|jul|agu|ags|agt|aug|sep|okt|oct|nov|des|dec)[a-z]*[\s\-\/.,]*(\d{4}|\d{2})\b/i)))[d,b,y]=[+m[1],BL[m[2].toLowerCase()],+m[3]];
  else if((m=T.match(/\b(20\d\d)[\-\/.](\d{1,2})[\-\/.](\d{1,2})\b/)))[y,b,d]=[+m[1],+m[2],+m[3]];
  else if((m=T.match(/\b(\d{1,2})[\-\/.](\d{1,2})[\-\/.](20\d\d|\d\d)\b/)))[d,b,y]=[+m[1],+m[2],+m[3]];
+ else if((m=T.match(/\b(\d{1,2})[\/\-](\d{1,2})\s+\d{1,2}[:.]\d{2}\b/))){[d,b]=[+m[1],+m[2]];const n=new Date();y=n.getFullYear();if(new Date(y,b-1,d)>n)y--}
  if(y){if(y<100)y+=2000;if(b>=1&&b<=12&&d>=1&&d<=31)o.date=`${y}-${String(b).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
  const bersih=s=>pangkas(s.replace(/[^\p{L}\p{N}&'.,\- ]/gu,' ').replace(/\b\d{5,}\b/g,' '));
- const HD=/^(nama )?(penerima|kepada|merchant|dibayar ke|bayar ke|transfer ke|tujuan|ke|nama merchant|nama tujuan|recipient|to|paid to)\b[\s:]*/i,layak=s=>/[a-z]{3}/i.test(s)&&!TOMBOL.test(s),tk=TOKO.find(([re])=>re.test(T));
+ const HD=/^(?:(?:nama|rekening|akun)\s+)?(penerima|penyedia jasa|pemilik rekening|dikirim ke|ditransfer ke|pembayaran ke|kepada|merchant|dibayar ke|bayar ke|transfer ke|tujuan|ke|nama merchant|nama tujuan|recipient|to|paid to)\b[\s:]*/i,layak=s=>/[a-z]{3}/i.test(s)&&!TOMBOL.test(s),tk=TOKO.find(([re])=>re.test(T));
  if(tk)o.note=tk[1];
  for(let i=0;i<L.length&&!o.note;i++)if(HD.test(L[i])){let s=bersih(L[i].replace(HD,''));if(!layak(s)&&L[i+1]&&!/[a-z]{3}/i.test(s))s=bersih(L[i+1]);if(layak(s))o.note=s}
  // nama penerima biasanya tepat di atas nomor rekening
@@ -228,5 +229,19 @@ function parseItems(text,total){
  return g.slice(0,40)}
 // Kata mana dari catatan ini yang pantas diingat. Kata asing didahulukan.
 function kataIngat(note,arah='out'){const P=arah==='in'?PETAM:PETA,k=low(note).split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^\d/.test(w)&&!DIAM.has(w)),asing=k.filter(w=>!cariKata(w,P));return asing.length?asing:k}
-const api={samar,parseText,parseReceipt,parseItems,kategori,kataIngat};if(typeof module!=='undefined')module.exports=api;root.Parse=api;
+// ---------- bukti transaksi yang dibagikan dari aplikasi bank ----------
+const SUMBER=[[/jago/,'Jago'],[/bcadigital|\bblu\b/,'blu'],[/com\.bca|mybca|m-bca|klikbca|bca mobile/,'BCA'],[/bmri|bankmandiri|\blivin/,'Mandiri'],[/gopay|gojek/,'GoPay'],[/\bovo\b/,'OVO'],[/id\.dana/,'DANA'],[/shopee/,'ShopeePay'],[/bankbke|seabank/,'SeaBank'],[/\bbni\b|wondr/,'BNI'],[/brimo|co\.bri\b/,'BRI'],[/jenius/,'Jenius'],[/bsi\.|byond|bankbsi|syariahmandiri/,'BSI'],[/linkaja/,'LinkAja']];
+const DOMPET=[[/go-?\s?pay/i,'GoPay'],[/\bovo\b/i,'OVO'],[/\bdana\b/i,'DANA'],[/shopee\s?pay/i,'ShopeePay'],[/link\s?aja/i,'LinkAja'],[/astra\s?pay/i,'AstraPay'],[/\bflazz\b/i,'Flazz'],[/e-?money/i,'e-money'],[/\bbrizzi\b/i,'Brizzi'],[/tap\s?cash/i,'TapCash'],[/jak\s?card/i,'JakCard']];
+const sumber=t=>SUMBER.find(([re])=>re.test(low(t)))?.[1]||'';
+function bukti(text,dari,ctx){
+ const o=parseReceipt(text,ctx),T=String(text||''),L=T.split('\n').map(x=>x.replace(/[|_~*]+/g,' ').trim()).filter(Boolean),nil=re=>{for(let i=0;i<L.length;i++){if(!re.test(L[i]))continue;let u=uang(L[i].replace(re,' '));if(!u.length&&L[i+1]&&!/[a-z]{4,}/i.test(L[i+1]))u=uang(L[i+1]);if(u.length)return u[u.length-1].v}return 0};
+ const cari=sumber;o.dari=cari(dari)||cari(T.replace(/^.*\b(ke|penerima|tujuan)\b.*$/gim,' '));
+ // nominal pokok dan biaya admin: "Nominal 25.000, Biaya 2.500, Total 27.500"
+ const pokok=nil(/^(?:nominal|jumlah|amount)(?:\s+(?:transfer|top\s?up|transaksi|pembayaran|uang))?/i),biaya=nil(/^(?:biaya|admin|fee)(?:\s+(?:admin(?:istrasi)?|transaksi|transfer|layanan))?/i),total=nil(/^(?:grand\s+)?total(?:\s+(?:transaksi|transfer|bayar|pembayaran|debit))?/i);
+ o.fee=pokok&&biaya&&biaya<=2e4&&biaya<pokok?biaya:total&&pokok&&total>pokok&&total-pokok<=2e4?total-pokok:0;o.pokok=pokok||(total&&o.fee?total-o.fee:0)||o.amt;if(o.fee)o.amt=o.pokok+o.fee;
+ const naikan=/\b(top\s?-?up|isi\s?(?:ulang|saldo))\b/i.test(T);o.topup=naikan?DOMPET.find(([re])=>re.test(T))?.[1]||'':'';
+ o.qris=/\b(?:qr|[qo]r[i1l]s)\b/i.test(T);const bayar=o.qris||naikan||/virtual account|\bmerchant\b|pembayaran|payment|pembelian/i.test(T);o.tf=!bayar&&/transfer|kirim uang|bi-?fast/i.test(T);
+ // bank tujuan, dibaca di sekitar nama penerima
+ const i=o.note?L.findIndex(x=>low(x).includes(low(o.note).slice(0,12))):-1,dk=i<0?'':L.slice(Math.max(0,i-1),i+3).join(' ');o.bankKe=o.tf?(ctx.inst||[]).find(n=>new RegExp('\\b'+low(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(low(dk).replace(low(o.note),' ')))||'':'';return o}
+const api={sumber,bukti,samar,parseText,parseReceipt,parseItems,kategori,kataIngat};if(typeof module!=='undefined')module.exports=api;root.Parse=api;
 })(typeof self!=='undefined'?self:this);

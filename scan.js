@@ -8,7 +8,9 @@ async function jernih(file){
  const k=Math.min(1.35,1200/im.naturalWidth,2600/im.naturalHeight),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
  const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),p=d.data,h=new Uint32Array(256);
  for(let i=0;i<p.length;i+=4){const g=(p[i]*77+p[i+1]*150+p[i+2]*29)>>8;p[i]=g;h[g]++}
- const n=p.length/4;let a=0,b=255,s=0,sum=0;for(let i=0;i<256;i++)sum+=i*h[i];while((s+=h[a])<n*.02)a++;s=0;while((s+=h[b])<n*.02)b--;const inv=sum/n<105,r=255/Math.max(40,b-a);
+ const n=p.length/4;let sum=0;for(let i=0;i<256;i++)sum+=i*h[i];const gelap=p=>{let a=0,s=0;while((s+=h[a])<n*p)a++;return a},cerah=p=>{let b=255,s=0;while((s+=h[b])<n*p)b--;return b};
+ // tulisan yang sedikit di layar kosong (bukti transfer) kurang dari 2 persen gambar, jadi dicari lagi dengan batas lebih kecil
+ let a=gelap(.02),b=cerah(.02);if(a>140)a=gelap(.0015);if(b<115)b=cerah(.0015);const inv=sum/n<105,r=255/Math.max(40,b-a);
  const W=c.width*4,q=new Uint8ClampedArray(p.length/4);for(let i=0;i<p.length;i+=4)q[i>>2]=(4*p[i]+2*((p[i-4]??p[i])+(p[i+4]??p[i])+(p[i-W]??p[i])+(p[i+W]??p[i]))+(p[i-W-4]??p[i])+(p[i-W+4]??p[i])+(p[i+W-4]??p[i])+(p[i+W+4]??p[i]))/16; // haluskan sedikit supaya angka 7 tidak terbaca 71
  for(let i=0;i<p.length;i+=4){let g=(q[i>>2]-a)*r;g=g<0?0:g>255?255:g;if(inv)g=255-g;p[i]=p[i+1]=p[i+2]=g}
  x.putImageData(d,0,0);return c}
